@@ -313,6 +313,7 @@ NOTES:
 00906	LC_ALL=C TZ=GMT ./sar -dh -j SID -f tests/data.tmp > tests/out.sar-jSID.tmp
 00908	LC_ALL=C TZ=GMT ./sar -F -j UUID -f tests/data.tmp > tests/out.sar-F-jUUID.tmp
 00920	LC_ALL=C TZ=GMT ./sar -f tests/data.tmp -e 13:30 -z -n DEV -dp > tests/out.sar-z.tmp
+00922	LC_ALL=C TZ=GMT ./sar -xz -F -f tests/data-12.0.0 > tests/out.sar-F-xz.tmp
 00930	LC_ALL=C TZ=GMT ./sar -ur 0 > tests/out.sar-0.tmp
 00940	LC_ALL=C TZ=GMT ./sar 1 2 > tests/out.sar.tmp
 00950	LC_ALL=C TZ=GMT ./sar -qu 0 > tests/out.sar-qu.tmp

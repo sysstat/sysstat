@@ -1,0 +1,1 @@
+LC_ALL=C TZ=GMT ./sar -xz -F -f ${T_SRCDIR}/tests/data-12.0.0 > tests/out.sar-F-xz.tmp && diff -u ${T_SRCDIR}/tests/expected.sar-F-xz tests/out.sar-F-xz.tmp
