@@ -37,6 +37,7 @@ then
 	rm -f tests/results.tmp
 	COUNT=0
 	FAILED=0
+	SKIPPED=0
 	TOTAL=`ls -1 ${srcdir}/tests/0* | wc -l`
 
 	LIST=`ls ${srcdir}/tests | grep -E '^[0-9]+$' | sort -n`
@@ -63,6 +64,7 @@ then
 		then
 			if [ -f tests/SKIPPED ]
 			then
+				SKIPPED=$((SKIPPED + 1))
 				echo Skipped. >> tests/results.tmp
 				rm tests/SKIPPED;
 			else
@@ -87,6 +89,7 @@ then
 	else
 		echo ${FAILED} test\(s\) failed.
 	fi
+	echo ${SKIPPED} test\(s\) skipped.
 fi
 
 if [ "$?" = "0" -a "$1" = "all" ]
