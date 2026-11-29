@@ -1546,8 +1546,8 @@ __print_funct_t pcp_print_pwr_fan_stats(struct activity *a, int curr)
 			 (unsigned long long) spc->rpm);
 		pmiPutValue("power.fan.rpm", instance, buf);
 
-		snprintf(buf, sizeof(buf), "%llu",
-			 (unsigned long long) (spc->rpm - spc->rpm_min));
+		snprintf(buf, sizeof(buf), "%lld",
+			 (long long) (spc->rpm - spc->rpm_min));
 		pmiPutValue("power.fan.drpm", instance, buf);
 
 		snprintf(buf, sizeof(buf), "%s", spc->device);

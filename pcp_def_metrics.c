@@ -1683,7 +1683,7 @@ void pcp_def_pwr_fan_metrics(struct activity *a)
 		     pmiUnits(0, 0, 0, 0, 0, 0));
 
 	pmiAddMetric("power.fan.drpm",
-		     pmiID(34, 0, 1), PM_TYPE_U64, indom, PM_SEM_INSTANT,
+		     pmiID(34, 0, 1), PM_TYPE_64, indom, PM_SEM_INSTANT,
 		     pmiUnits(0, 0, 0, 0, 0, 0));
 
 	pmiAddMetric("power.fan.device",
