@@ -198,17 +198,18 @@ NOTES:
 	[Use non-existent PID: 8505]
 
 =====	Checking XML output validity
-00400	export LC_ALL=C ; ./sadf -x tests/data.tmp -C -- -A | $VER_XML --schema xml/sysstat.xsd - >/dev/null && ./sadf -x tests/data.tmp | $VER_XML --schema xml/sysstat.xsd - >/dev/null && ./sadf -T -x tests/data.tmp | $VER_XML --schema xml/sysstat.xsd - >/dev/null
+00400	export LC_ALL=C ; ./sadf -x tests/data.tmp -C -- -A | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null && ./sadf -x tests/data.tmp | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null && ./sadf -T -x tests/data.tmp | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null
 00401	./sadf -x tests/data4.tmp -C | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null
-00405	export LC_ALL=C ; ./sadf -Hx tests/data.tmp -C | $VER_XML --schema xml/sysstat.xsd - >/dev/null
-00407	export LC_ALL=C ; ./sadf -x tests/data-CPUoff.tmp -- -A -P 8 | $VER_XML --schema xml/sysstat.xsd - >/dev/null
-00410	export LC_ALL=C ; ./sadf -x tests/data.tmp -C -- -A | $VER_XML --dtdvalid xml/sysstat-*.dtd - >/dev/null && ./sadf -x tests/data.tmp | $VER_XML --dtdvalid xml/sysstat-*.dtd - >/dev/null && ./sadf -t -x tests/data.tmp | $VER_XML --dtdvalid xml/sysstat-*.dtd - >/dev/null
+00405	export LC_ALL=C ; ./sadf -Hx tests/data.tmp -C | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null
+00407	export LC_ALL=C ; ./sadf -x tests/data-CPUoff.tmp -- -A -P 8 | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null
+00410	export LC_ALL=C ; ./sadf -x tests/data.tmp -C -- -A | $VER_XML --dtdvalid ${T_SRCDIR}/xml/sysstat-*.dtd - >/dev/null && ./sadf -x tests/data.tmp | $VER_XML --dtdvalid ${T_SRCDIR}/xml/sysstat-*.dtd - >/dev/null && ./sadf -t -x tests/data.tmp | $VER_XML --dtdvalid ${T_SRCDIR}/xml/sysstat-*.dtd - >/dev/null
 00411	./sadf -x tests/data4.tmp -C | $VER_XML --dtdvalid ${T_SRCDIR}/xml/sysstat-*.dtd - >/dev/null
-00412	export LC_ALL=C ; ./sadf -x tests/data-CPUoff.tmp -- -A -P 8 | $VER_XML --dtdvalid xml/sysstat-*.dtd - >/dev/null
-00415	export LC_ALL=C ; ./sadf -Hx tests/data.tmp -C | $VER_XML --dtdvalid xml/sysstat-*.dtd - >/dev/null
-00420	export LC_ALL=C ; cat tests/data-12.7.6.xml | $VER_XML --schema xml/sysstat.xsd - >/dev/null
-00425	export LC_ALL=C ; cat tests/data-12.8.1-neg-sensors.xml | $VER_XML --schema xml/sysstat.xsd - >/dev/null
-00430	export LC_ALL=C ; cat tests/data-12.7.6.xml | $VER_XML --dtdvalid xml/sysstat-*.dtd - >/dev/null
+00412	export LC_ALL=C ; ./sadf -x tests/data-CPUoff.tmp -- -A -P 8 | $VER_XML --dtdvalid ${T_SRCDIR}/xml/sysstat-*.dtd - >/dev/null
+00415	export LC_ALL=C ; ./sadf -Hx tests/data.tmp -C | $VER_XML --dtdvalid ${T_SRCDIR}/xml/sysstat-*.dtd - >/dev/null
+00420	export LC_ALL=C ; cat ${T_SRCDIR}/tests/data-12.7.6.xml | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null
+00425	export LC_ALL=C ; ./sadf -x ${T_SRCDIR}/tests/data-12.8.2-neg-sensors -- -A | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null
+00426	export LC_ALL=C ; ./sadf -x ${T_SRCDIR}/tests/data-12.8.2-neg-drpm -- -A | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null
+00430	export LC_ALL=C ; cat ${T_SRCDIR}/tests/data-12.7.6.xml | $VER_XML --dtdvalid ${T_SRCDIR}/xml/sysstat-*.dtd - >/dev/null
 
 =====	Checking sadf output
 00500	LC_ALL=C ./sadf -p tests/data.tmp -C -- -A > tests/out.sadf-p.tmp
@@ -252,7 +253,7 @@ NOTES:
 00678	LC_ALL=C TZ=GMT ./sar -f tests/data-11.6.5-ow.tmp > tests/out.sar-ow.tmp
 
 =====	Reading datafile from another architecture
-00700	LC_ALL=C TZ=GMT ./sar -C -A -f tests/data-ppc-11.7.2 > tests/out.data-ppc-11.7.2.tmp
+00700	LC_ALL=C TZ=GMT ./sar -C -A -f ${T_SRCDIR}/tests/data-ppc-11.7.2 > tests/out.data-ppc-11.7.2.tmp
 00710	LC_ALL=C TZ=GMT ./sar -C -A -f tests/data32.tmp > tests/out.sar32-A.tmp
 	[Read 32-bit datafile tests/data32.tmp using 64-bit sar. Assuming current arch is 64 bits]
 00715	LC_ALL=C TZ=GMT tests/32bits/sar32 -C -A -f tests/data.tmp 1 2 > tests/out2.sar32-A.tmp
@@ -398,10 +399,13 @@ NOTES:
 01540	LC_ALL=C TZ=GMT ./sadf -j tests/data-11.6.5.tmp -- -m FAN,IN,TEMP > tests/out.data-11.6.5-sadf-j.tmp
 01547	cat tests/out.data-11.6.5-sadf-j.tmp | $VER_JSON >/dev/null;
 01550	LC_ALL=C TZ=GMT ./sadf -x tests/data-11.6.5.tmp -- -m FAN,IN,TEMP > tests/out.data-11.6.5-sadf-x.tmp
-01557	cat tests/out.data-11.6.5-sadf-x.tmp | $VER_XML --schema xml/sysstat.xsd - >/dev/null;
-01559	cat tests/out.data-11.6.5-sadf-x.tmp | $VER_XML --dtdvalid xml/sysstat-*.dtd - >/dev/null;
-01560	LC_ALL=C ./sadf -x tests/data-12.8.2-neg-drpm -- -m FAN | grep 'drpm="-1000"' >/dev/null && LC_ALL=C ./sadf -j tests/data-12.8.2-neg-drpm -- -m FAN | grep '"drpm": -1000,' >/dev/null
+01551	LC_ALL=C TZ=GMT ./sadf -x ${T_SRCDIR}/tests/data-12.8.2-neg-sensors -- -A > tests/out.data-12.8.2-neg-sensors-sadf-x.tmp
+01552	LC_ALL=C TZ=GMT ./sadf -j ${T_SRCDIR}/tests/data-12.8.2-neg-sensors -- -A > tests/out.data-12.8.2-neg-sensors-sadf-j.tmp
+01557	cat tests/out.data-11.6.5-sadf-x.tmp | $VER_XML --schema ${T_SRCDIR}/xml/sysstat.xsd - >/dev/null;
+01559	cat tests/out.data-11.6.5-sadf-x.tmp | $VER_XML --dtdvalid ${T_SRCDIR}/xml/sysstat-*.dtd - >/dev/null;
+01560	LC_ALL=C TZ=GMT ./sadf -x ${T_SRCDIR}/tests/data-12.8.2-neg-drpm -- -A > tests/out.data-12.8.2-neg-drpm-sadf-x.tmp
 	[Datafile with a fan running below its low limit]
+01561	LC_ALL=C TZ=GMT ./sadf -j ${T_SRCDIR}/tests/data-12.8.2-neg-drpm -- -A > tests/out.data-12.8.2-neg-drpm-sadf-j.tmp
 01575	LC_ALL=C TZ=GMT ./sar -w -f tests/data-ssr.tmp > tests/out.sar-ssr.tmp
 01577	LC_ALL=C TZ=GMT ./sar -A -f tests/data-ssr.tmp >/dev/null
 01580	LC_ALL=C TZ=GMT tests/32bits/sar32 -w -f tests/data-ssr.tmp > tests/out2.sar-ssr.tmp

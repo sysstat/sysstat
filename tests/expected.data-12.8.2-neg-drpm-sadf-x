@@ -3,7 +3,7 @@
 xmlns="https://sysstat.github.io"
 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:schemaLocation="https://sysstat.github.io https://sysstat.github.io/sysstat.xsd">
-	<sysdata-version>3.18</sysdata-version>
+	<sysdata-version>3.19</sysdata-version>
 	<host nodename="SYSSTAT.TEST">
 		<sysname>Linux</sysname>
 		<release>1.2.3-TEST</release>
@@ -13,16 +13,12 @@ xsi:schemaLocation="https://sysstat.github.io https://sysstat.github.io/sysstat.
 		<file-utc-time>13:20:09</file-utc-time>
 		<timezone>GMT</timezone>
 		<statistics>
-			<timestamp date="2019-04-18" time="13:20:10" tz="UTC" interval="31">
+			<timestamp date="2019-04-18" time="13:20:19" tz="UTC" interval="0">
 				<power-management>
-					<temperature unit="degree Celsius">
-						<temp number="1" degC="-5.50" percent-temp="-6.88" device="simtest-virtual-0"/>
-						<temp number="2" degC="-0.15" percent-temp="0.00" device="simtest-virtual-0"/>
-					</temperature>
-					<voltage-input unit="V">
-						<in number="0" inV="-12.00" percent-in="0.00" device="simtest-virtual-0"/>
-						<in number="1" inV="1.00" percent-in="-100.00" device="simtest-virtual-0"/>
-					</voltage-input>
+					<fan-speed unit="rpm">
+						<fan number="1" rpm="1000" drpm="-1000" device="simtest-virtual-0"/>
+						<fan number="2" rpm="3000" drpm="1000" device="simtest-virtual-0"/>
+					</fan-speed>
 				</power-management>
 			</timestamp>
 		</statistics>

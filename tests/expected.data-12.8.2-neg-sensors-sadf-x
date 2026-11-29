@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sysstat
+xmlns="https://sysstat.github.io"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="https://sysstat.github.io https://sysstat.github.io/sysstat.xsd">
+	<sysdata-version>3.19</sysdata-version>
+	<host nodename="test.home.fr">
+		<sysname>Linux</sysname>
+		<release>7.3.6-200.fc44.x86_64</release>
+		<machine>x86_64</machine>
+		<number-of-cpus>8</number-of-cpus>
+		<file-date>2026-11-29</file-date>
+		<file-utc-time>08:44:44</file-utc-time>
+		<timezone>CET</timezone>
+		<statistics>
+			<timestamp date="2026-11-29" time="08:44:45" tz="UTC" interval="1">
+				<power-management>
+					<temperature unit="degree Celsius">
+						<temp number="1" degC="-29.00" percent-temp="0.00" device="k10temp-pci-00c3"/>
+						<temp number="2" degC="-29.00" percent-temp="0.00" device="amdgpu-pci-0300"/>
+					</temperature>
+					<voltage-input unit="V">
+						<in number="0" inV="-12.83" percent-in="0.00" device="BAT0-acpi-0"/>
+					</voltage-input>
+				</power-management>
+			</timestamp>
+		</statistics>
+		<restarts>
+		</restarts>
+	</host>
+</sysstat>

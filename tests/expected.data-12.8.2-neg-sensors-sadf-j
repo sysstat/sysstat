@@ -1,0 +1,30 @@
+{"sysstat": {
+	"hosts": [
+		{
+			"nodename": "test.home.fr",
+			"sysname": "Linux",
+			"release": "7.3.6-200.fc44.x86_64",
+			"machine": "x86_64",
+			"number-of-cpus": 8,
+			"file-date": "2026-11-29",
+			"file-utc-time": "08:44:44",
+			"timezone": "CET",
+			"statistics": [
+				{
+					"timestamp": {"date": "2026-11-29", "time": "08:44:45", "tz": "UTC", "interval": 1},
+					"power-management": {
+						"temperature": [
+							{"number": 1, "degC": -29.00, "percent-temp": 0.00, "device": "k10temp-pci-00c3"},
+							{"number": 2, "degC": -29.00, "percent-temp": 0.00, "device": "amdgpu-pci-0300"}
+						],
+						"voltage-input": [
+							{"number": 0, "inV": -12.83, "percent-in": 0.00, "device": "BAT0-acpi-0"}
+						]
+					}
+				}
+			],
+			"restarts": [
+			]
+		}
+	]
+}}

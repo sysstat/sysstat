@@ -1,0 +1,1 @@
+LC_ALL=C TZ=GMT ./sadf -j ${T_SRCDIR}/tests/data-12.8.2-neg-drpm -- -A > tests/out.data-12.8.2-neg-drpm-sadf-j.tmp && diff -u ${T_SRCDIR}/tests/expected.data-12.8.2-neg-drpm-sadf-j tests/out.data-12.8.2-neg-drpm-sadf-j.tmp
