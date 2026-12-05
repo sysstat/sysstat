@@ -3931,13 +3931,17 @@ __print_funct_t stub_print_filesystem_stats(struct activity *a, int prev, int cu
 				save_minmax(a, pos + 6, iusedpct);
 			}
 			else {
-				/* Display min and max values */
+				/* Display min and max values if available */
 				print_hdr_line(_("Summary:"), a,
 					       FIRST + DISPLAY_MOUNT(a->opt_flags), -1, 9, NULL);
-				print_filesystem_xstats(H_MIN, unit, dev_name,
-							a->spmin + pos);
-				print_filesystem_xstats(H_MAX, unit, dev_name,
-							a->spmax + pos);
+				if (*(a->spmin + pos) != DBL_MAX) {
+					print_filesystem_xstats(H_MIN, unit, dev_name,
+								a->spmin + pos);
+				}
+				if (*(a->spmax + pos) != -DBL_MAX) {
+					print_filesystem_xstats(H_MAX, unit, dev_name,
+								a->spmax + pos);
+				}
 			}
 		}
 
