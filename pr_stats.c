@@ -3930,8 +3930,9 @@ __print_funct_t stub_print_filesystem_stats(struct activity *a, int prev, int cu
 				save_minmax(a, pos + 5, (double) (sfc->f_files - sfc->f_ffree));
 				save_minmax(a, pos + 6, iusedpct);
 			}
-			else {
-				/* Display min and max values */
+			else if ((*(a->spmin + pos) != DBL_MAX) &&
+				 (*(a->spmax + pos) != -DBL_MAX)) {
+				/* Display min and max values if available */
 				print_hdr_line(_("Summary:"), a,
 					       FIRST + DISPLAY_MOUNT(a->opt_flags), -1, 9, NULL);
 				print_filesystem_xstats(H_MIN, unit, dev_name,
