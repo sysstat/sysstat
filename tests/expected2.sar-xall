@@ -59,8 +59,8 @@ Maximum:          2      9.90     16.81      3.78      0.90      0.00      0.49 
 Average:          2      3.40      5.26      2.06      0.65      0.00      0.31      0.17      0.00      0.00     88.14
 
 Summary:        CPU      %usr     %nice      %sys   %iowait    %steal      %irq     %soft    %guest    %gnice     %idle
-Minimum:          3      0.00      0.00      0.06      0.00      0.00      0.29      0.06      0.00      0.00      0.00
-Maximum:          3     31.64     99.55     18.43      4.30      0.00      2.46      1.23      0.00      0.00     51.44
+Minimum:          3      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Maximum:          3     31.64     99.55     18.43      4.30      0.00      2.46      1.23      0.00      0.00    100.00
 Average:          3      5.15     86.99      2.71      0.39      0.00      0.64      0.29      0.00      0.00      3.82
 
 Summary:        CPU      %usr     %nice      %sys   %iowait    %steal      %irq     %soft    %guest    %gnice     %idle

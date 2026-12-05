@@ -148,7 +148,7 @@ void print_hdr_line(char *p_timestamp, struct activity *a, int pos, int iwidth, 
 void save_cpu_xstats(struct activity *a, int cpu, unsigned long long deltot_jiffies,
 		     struct stats_cpu *scc, struct stats_cpu *scp)
 {
-	if (!cpu && !deltot_jiffies) {
+	if (cpu && !deltot_jiffies) {
 		int j, k;
 
 		/* Current CPU (which is not CPU "all") is tickless */
