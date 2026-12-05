@@ -112,6 +112,20 @@ $ sudo systemctl start sysstat
 
 if option `--now` is not supported by your systemd version.)
 
+#### Install from openSUSE
+
+Enter:
+
+```
+$ sudo zypper install sysstat
+```
+
+Then enable and start the sysstat service:
+
+```
+$ sudo systemctl enable --now sysstat
+```
+
 #### Install from Ubuntu
 
 Enter:
