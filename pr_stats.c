@@ -3770,6 +3770,8 @@ void stub_print_pwr_usb_stats(struct activity *a, int curr, int dispavg)
 				 * So enlarge buffers then save device in list.
 				 */
 				reallocate_buffers(a, j, flags);
+				/* Buffers may have moved: Get current device again */
+				suc = (struct stats_pwr_usb *) ((char *) a->buf[curr] + i * a->msize);
 				sum = (struct stats_pwr_usb *) ((char *) a->buf[2] + j * a->msize);
 				*sum = *suc;
 				a->nr[2] = j + 1;
@@ -3986,6 +3988,8 @@ __print_funct_t stub_print_filesystem_stats(struct activity *a, int prev, int cu
 				 * So enlarge buffers then save filesystem in list.
 				 */
 				reallocate_buffers(a, j, flags);
+				/* Buffers may have moved: Get current filesystem again */
+				sfc = (struct stats_filesystem *) ((char *) a->buf[curr] + i * a->msize);
 				sfm = (struct stats_filesystem *) ((char *) a->buf[2] + j * a->msize);
 				*sfm = *sfc;
 				a->nr[2] = j + 1;
