@@ -1863,10 +1863,11 @@ int read_file_stat_bunch(struct activity *act[], int curr, int ifd, int act_nr,
 			 int arch_64, char *dfile, struct file_magic *file_magic,
 			 enum on_eof oneof, uint64_t flags)
 {
-	int i, j, p;
+	int i, j, k, p;
 	struct file_activity *fal = file_actlst;
 	off_t offset;
 	__nr_t nr_value;
+	char *endstr;
 
 	for (i = 0; i < act_nr; i++, fal++) {
 
@@ -1971,6 +1972,19 @@ int read_file_stat_bunch(struct activity *act[], int curr, int ifd, int act_nr,
 					 (char *) act[p]->buf[curr] + j * act[p]->msize,
 					 act[p]->fsize, act[p]->msize, act[p]->msize) < 0)
 				return 2;
+		}
+
+		/* Terminate strings in case of ill-formed datafile */
+		if (act[p]->str_ends[0]) {
+			for (j = 0; j < (nr_value * act[p]->nr2); j++) {
+				endstr = (char *) act[p]->buf[curr] + j * act[p]->msize;
+				for (k = 0; k < MAX_ACT_STR_NR; k++) {
+					if (!act[p]->str_ends[k])
+						break;
+					/* Put a '\0' at the end of each characters string */
+					*(endstr + act[p]->str_ends[k] - 1) = '\0';
+				}
+			}
 		}
 	}
 
@@ -2163,6 +2177,13 @@ void check_file_actlst(int *ifd, char *dfile, struct activity *act[], uint64_t f
 	memcpy(file_hdr, buffer, FILE_HEADER_SIZE);
 	free(buffer);
 	buffer = NULL;
+
+	/* Properly terminate strings in case of ill-formed file */
+	file_hdr->sa_sysname[sizeof(file_hdr->sa_sysname) - 1] = '\0';
+	file_hdr->sa_nodename[sizeof(file_hdr->sa_nodename) - 1] = '\0';
+	file_hdr->sa_release[sizeof(file_hdr->sa_release) - 1] = '\0';
+	file_hdr->sa_machine[sizeof(file_hdr->sa_machine) - 1] = '\0';
+	file_hdr->sa_tzname[sizeof(file_hdr->sa_tzname) - 1] = '\0';
 
 	/* Tell that data come from a 64 bit machine */
 	*arch_64 = (file_hdr->sa_sizeof_long == SIZEOF_LONG_64BIT);

@@ -832,7 +832,7 @@ struct record_header {
 #define RECORD_HEADER_ULL_NR	2	/* Nr of unsigned long long in record_header structure */
 #define RECORD_HEADER_UL_NR	0	/* Nr of unsigned long in record_header structure */
 #define RECORD_HEADER_U_NR	1	/* Nr of unsigned int in record_header structure */
-
+#define MAX_ACT_STR_NR		2	/* Max nr of strings of chars in a metric structure */
 
 /*
  ***************************************************************************
@@ -1067,6 +1067,11 @@ struct activity {
 	 * Name of activity.
 	 */
 	char *name;
+	/*
+	 * Ends of character strings where a \0 character must be set
+	 * (used in case of ill-formed datafile).
+	 */
+	unsigned int str_ends[MAX_ACT_STR_NR];
 	/*
 	 * Description of the corresponding structure containing statistics (as defined
 	 * in rd_stats.h or rd_sensors.h). Such a structure has 0+ fields of type
