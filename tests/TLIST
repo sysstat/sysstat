@@ -267,9 +267,12 @@ NOTES:
 00734	LC_ALL=C ./sadf -H tests/data-12.7.1-A_IRQ_overflow >/dev/null && ./sar -f tests/data-12.7.1-A_IRQ_overflow -A 2>&1 | grep "Aborting" >/dev/null
 00735	LC_ALL=C ./sar -w -f ${T_SRCDIR}/tests/data-12.8.1-swap_struct-err-spe 2>&1 | grep "Invalid system" >/dev/null
 	[Ill-formed datafile with types_nr[0] = 0x20000001]
+00736	LC_ALL=C TZ=GMT ./sar -f ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -A > tests/out.sar-str-unterminated.tmp
+00737	LC_ALL=C TZ=GMT ./sadf -d ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -- -A -F MOUNT > tests/out.sadf-d-str-unterminated.tmp
+00740	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -- -A > tests/out.sadf-H-str-unterminated.tmp
 
 =====	Reading datafile with non printable chrs in comment (created using hexedit)
-00740	LC_ALL=C TZ=GMT ./sar -C -f tests/data-non-printable > tests/out.sar-non-printable.tmp
+00745	LC_ALL=C TZ=GMT ./sar -C -f ${T_SRCDIR}/tests/data-non-printable > tests/out.sar-non-printable.tmp
 
 =====	Reading data.tmp using an old sysstat version
 00750	LC_ALL=C TZ=GMT S_TIME_FORMAT= S_COLORS= ./tests/ini/inisar -C -A -f tests/data.tmp > tests/out.data-ini.tmp
@@ -277,19 +280,19 @@ NOTES:
 	outputs, because initial version doesn't take into account discard fields]
 
 =====	Reading data-12.5.6-A_QUEUE_modified (see comment in test case)
-00760	LC_ALL=C TZ=GMT ./sar -A -f tests/data-12.5.6-A_QUEUE_modified > tests/out.data-12.5.6-A_QUEUE_modified.tmp
+00760	LC_ALL=C TZ=GMT ./sar -A -f ${T_SRCDIR}/tests/data-12.5.6-A_QUEUE_modified > tests/out.data-12.5.6-A_QUEUE_modified.tmp
 
 =====	Reading datafile with extra structures
-00770	LC_ALL=C TZ=GMT ./sar -A -f tests/data-extra-12.1.7 > tests/out.data-extra-12.1.7.tmp
+00770	LC_ALL=C TZ=GMT ./sar -A -f ${T_SRCDIR}/tests/data-extra-12.1.7 > tests/out.data-extra-12.1.7.tmp
 
 =====	Reading datafiles with unknown activity type or format
-00780	LC_ALL=C TZ=GMT ./sar -P ALL -f tests/data-ukwn > tests/out.sar-data-ukwn.tmp
-00784	LC_ALL=C TZ=GMT ./sar -w -f tests/data-ukwn > tests/out2.sar-data-ukwn.tmp
-00787	LC_ALL=C TZ=GMT ./sadf -H tests/data-ukwn > tests/out.sadf-data-ukwn.tmp
-00790	LC_ALL=C TZ=GMT ./sar -A -f tests/data-ukwn0 > tests/out.sar-data-ukwn0.tmp
-00791	LC_ALL=C TZ=GMT ./sadf -H tests/data-ukwn0 > tests/out.sadf-data-ukwn0.tmp
-00793	LC_ALL=C TZ=GMT ./sar -uq -f tests/data-ukwn1 > tests/out.sar-data-ukwn1.tmp
-00794	LC_ALL=C TZ=GMT ./sadf -H tests/data-ukwn1 > tests/out.sadf-data-ukwn1.tmp
+00780	LC_ALL=C TZ=GMT ./sar -P ALL -f ${T_SRCDIR}/tests/data-ukwn > tests/out.sar-data-ukwn.tmp
+00784	LC_ALL=C TZ=GMT ./sar -w -f ${T_SRCDIR}/tests/data-ukwn > tests/out2.sar-data-ukwn.tmp
+00787	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn > tests/out.sadf-data-ukwn.tmp
+00790	LC_ALL=C TZ=GMT ./sar -A -f ${T_SRCDIR}/tests/data-ukwn0 > tests/out.sar-data-ukwn0.tmp
+00791	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn0 > tests/out.sadf-data-ukwn0.tmp
+00793	LC_ALL=C TZ=GMT ./sar -uq -f ${T_SRCDIR}/tests/data-ukwn1 > tests/out.sar-data-ukwn1.tmp
+00794	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn1 > tests/out.sadf-data-ukwn1.tmp
 
 =====	Testing sar's options
 00800	LC_ALL=C TZ=GMT ./sar --iface=lo,enp6s0,eth0 -n DEV,EDEV -f tests/data.tmp > tests/out.sar-iface.tmp

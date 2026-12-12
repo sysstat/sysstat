@@ -1,0 +1,19 @@
+System activity data file: /home/seb/sysstat/sysstat-12.8.2/tests/data-12.8.2-str-unterminated (0x2175)
+File created by sar/sadc from sysstat version 12.8.2
+Genuine sa datafile: yes (0)
+Host: SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR (NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN) 	12/06/26 	_MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM_	(8 CPU)
+File date: 2026-12-06
+File time: 07:49:33 UTC (1796543373)
+Timezone: TTTTTTT
+File composition: (1,1,12),(0,0,9),(2,0,1)
+Size of a long int: 8
+HZ = 100
+Number of activities in file: 6
+Extra structures available: N
+List of activities:
+03: [8c] A_IRQ                Y:   9x38	(0,0,1)
+12: [8d] A_NET_DEV            Y:   3	(7,0,1)
+13: [8c] A_NET_EDEV           Y:   3	(9,0,0)
+38: [8a] A_NET_FC             Y:   1	(0,4,0)
+36: [8a] A_PWR_USB            Y:   6	(0,0,4)
+37: [8b] A_FS                 Y:   6	(5,0,0)

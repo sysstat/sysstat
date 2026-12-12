@@ -1,0 +1,129 @@
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR (NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN) 	12/06/26 	_MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM_	(8 CPU)
+
+07:49:33         INTR       all      CPU0      CPU1      CPU2      CPU3      CPU4      CPU5      CPU6      CPU7
+07:49:34      SSSSSSS   3353.00    685.00    229.00    755.00    340.00    345.00    403.00    310.00    286.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      2.00      0.00      2.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII     13.00     13.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII     10.00      0.00     10.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      1.00      0.00      0.00      1.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      9.00      0.00      0.00      0.00      9.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII    210.00    210.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      4.00      0.00      0.00      0.00      0.00      4.00      0.00      0.00      0.00
+07:49:34      IIIIIII     24.00      0.00     24.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII   1758.00    199.00    134.00    605.00    131.00    161.00    177.00    200.00    151.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII     49.00     49.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      7.00      0.00      1.00      0.00      2.00      1.00      1.00      1.00      1.00
+07:49:34      IIIIIII   1254.00    214.00     53.00    148.00    197.00    177.00    224.00    109.00    132.00
+07:49:34      IIIIIII     12.00      0.00      5.00      1.00      1.00      2.00      1.00      0.00      2.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+
+Average:         INTR       all      CPU0      CPU1      CPU2      CPU3      CPU4      CPU5      CPU6      CPU7
+Average:      SSSSSSS   3353.00    685.00    229.00    755.00    340.00    345.00    403.00    310.00    286.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      2.00      0.00      2.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII     13.00     13.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII     10.00      0.00     10.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      1.00      0.00      0.00      1.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      9.00      0.00      0.00      0.00      9.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII    210.00    210.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      4.00      0.00      0.00      0.00      0.00      4.00      0.00      0.00      0.00
+Average:      IIIIIII     24.00      0.00     24.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII   1758.00    199.00    134.00    605.00    131.00    161.00    177.00    200.00    151.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII     49.00     49.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      7.00      0.00      1.00      0.00      2.00      1.00      1.00      1.00      1.00
+Average:      IIIIIII   1254.00    214.00     53.00    148.00    197.00    177.00    224.00    109.00    132.00
+Average:      IIIIIII     12.00      0.00      5.00      1.00      1.00      2.00      1.00      0.00      2.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      IIIIIII      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+
+07:49:33        IFACE   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil
+07:49:34    ---------------      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34    ---------------      2.00      2.00      0.49      0.58      0.00      0.00      1.00      0.00
+07:49:34    ---------------      3.00      6.00      0.72      0.89      0.00      0.00      0.00      0.00
+Average:    ---------------      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:    ---------------      2.00      2.00      0.49      0.58      0.00      0.00      1.00      0.00
+Average:    ---------------      3.00      6.00      0.72      0.89      0.00      0.00      0.00      0.00
+
+07:49:33        IFACE   rxerr/s   txerr/s    coll/s  rxdrop/s  txdrop/s  txcarr/s  rxfram/s  rxfifo/s  txfifo/s
+07:49:34    +++++++++++++++      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34    +++++++++++++++      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+07:49:34    +++++++++++++++      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:    +++++++++++++++      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:    +++++++++++++++      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:    +++++++++++++++      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+
+07:49:33    fch_rxf/s fch_txf/s fch_rxw/s fch_txw/s FCHOST
+07:49:34         0.00      0.00      0.00      0.00 hhhhhhhhhhhhhhh
+Average:         0.00      0.00      0.00      0.00 hhhhhhhhhhhhhhh
+
+07:49:33        BUS  idvendor    idprod  maxpower manufact                product
+07:49:34          3       5e3       608       200                         ppppppppppppppppppppppppppppppppppppppppppppppp
+07:49:34          1       46d      c542       100 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+07:49:34          3       4f2      b62a      1000 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+07:49:34          3      174c      55aa         0 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+07:49:34          1       46d      c31c       180 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+07:49:34          3       bda      b009      1000 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+Summary:          3       5e3       608       200                         ppppppppppppppppppppppppppppppppppppppppppppppp
+Summary:          1       46d      c542       100 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+Summary:          3       4f2      b62a      1000 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+Summary:          3      174c      55aa         0 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+Summary:          1       46d      c31c       180 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+Summary:          3       bda      b009      1000 mmmmmmmmmmmmmmmmmmmmmmm ppppppppppppppppppppppppppppppppppppppppppppppp
+
+07:49:33     MBfsfree  MBfsused   %fsused  %ufsused     Ifree     Iused    %Iused FILESYSTEM
+07:49:34         7577     24373     76.29     81.46   1689654    407498     19.43 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+07:49:34          350       569     61.90     68.82     61012        44      0.07 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+07:49:34          242         8      3.16      3.16         0         0      0.00 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+07:49:34       259703     42083     13.94     19.05  19482936    210632      1.07 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+07:49:34       301687         0      0.00      5.10  19693554        14      0.00 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+07:49:34         7602     32411     81.00     86.16   2233299    388141     14.81 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+Summary:         7602     32411     81.00     86.16   2233299    388141     14.81 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+Summary:          350       569     61.90     68.82     61012        44      0.07 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+Summary:          242         8      3.16      3.16         0         0      0.00 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+Summary:       259703     42083     13.94     19.05  19482936    210632      1.07 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+Summary:       301687         0      0.00      5.10  19693554        14      0.00 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+Summary:         7602     32411     81.00     86.16   2233299    388141     14.81 fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff

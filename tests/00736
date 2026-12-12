@@ -1,0 +1,1 @@
+LC_ALL=C TZ=GMT ./sar -f ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -A > tests/out.sar-str-unterminated.tmp && diff -u ${T_SRCDIR}/tests/expected.sar-str-unterminated tests/out.sar-str-unterminated.tmp
