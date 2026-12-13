@@ -1051,10 +1051,9 @@ void read_stats_from_file(char from_file[])
 		 */
 		do {
 			if (read_record_hdr(ifd, rec_hdr_tmp, &record_hdr[0], &file_hdr,
-					    arch_64, endian_mismatch, UEOF_STOP, sizeof(rec_hdr_tmp), flags, &sar_fmt)) {
+					    arch_64, endian_mismatch, UEOF_STOP, sizeof(rec_hdr_tmp), flags, &sar_fmt))
 				/* End of sa data file */
-				return;
-			}
+				goto clean_and_leave;
 
 			rtype = record_hdr[0].record_type;
 			if ((rtype == R_RESTART) || (rtype == R_COMMENT)) {
@@ -1072,7 +1071,7 @@ void read_stats_from_file(char from_file[])
 							 file_actlst, endian_mismatch, arch_64,
 							 from_file, &file_magic, UEOF_STOP, flags))
 					/* Possible unexpected EOF */
-					return;
+					goto clean_and_leave;
 
 				if (sa_get_record_timestamp_struct(flags,
 								   &record_hdr[0], &rectime))
@@ -1188,8 +1187,8 @@ void read_stats_from_file(char from_file[])
 	}
 	while (!eosaf);
 
+clean_and_leave:
 	close(ifd);
-
 	free(file_actlst);
 }
 
