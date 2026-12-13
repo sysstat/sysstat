@@ -728,46 +728,27 @@ long int xgrid(unsigned long timestart, unsigned long timeend, int v_gridnr)
  * IN:
  * @out		Pointer on array of chars for each graph definition.
  * @outsize	Size of array of chars for each graph definition.
+ * @n		Number of graphs for which an array of chars has been
+ *		previously allocated.
  ***************************************************************************
  */
-void free_graphs(char **out, int *outsize)
+void free_graphs(char **out, int *outsize, int n)
 {
+	int i;
+	char *out_p;
+
 	if (out) {
+		for (i = 0; i < n; i++) {
+			out_p = *(out + i);
+			if (out_p) {
+				free(out_p);
+			}
+		}
 		free(out);
 	}
 	if (outsize) {
 		free(outsize);
 	}
-}
-
-/*
- ***************************************************************************
- * Skip current view where all graphs have only zero values. This function
- * is called when option "skipempty" has been used, or when "No data" have
- * been found for current view.
- *
- * IN:
- * @out		Pointer on array of chars for each graph definition.
- * @pos		Position of current view in the array of graphs definitions.
- * @group	Number of graphs in current view.
- *
- * OUT:
- * @pos		Position of next view in the array of graphs definitions.
- ***************************************************************************
- */
-void skip_current_view(char **out, int *pos, int group)
-{
-	int j;
-	char *out_p;
-
-	for (j = 0; j < group; j++) {
-		out_p = *(out + *pos + j);
-		if (out_p) {
-			/* Even if not displayed, current graph data have to be freed */
-			free(out_p);
-		}
-	}
-	*pos += group;
 }
 
 /*
@@ -833,8 +814,8 @@ int draw_activity_graphs(int g_nr, int g_type[], char *title[], char *g_title[],
 
 		/* Don't display empty views if requested */
 		if (SKIP_EMPTY_VIEWS(flags) && (gmax < 0.005)) {
-			/* Free graph data and update @pos to go to next view */
-			skip_current_view(out, &pos, group[i]);
+			/* Go to next view */
+			pos += group[i];
 			continue;
 		}
 		/*
@@ -915,7 +896,8 @@ int draw_activity_graphs(int g_nr, int g_type[], char *title[], char *g_title[],
 			printf("<text x=\"%d\" y=\"%d\" style=\"fill: #%06x; stroke: none\">No data</text>\n",
 			       xv, yv + SVG_M_YSIZE,
 			       svg_colors[palette][SVG_COL_ERROR_IDX]);
-			skip_current_view(out, &pos, group[i]);
+			/* Go to next view */
+			pos += group[i];
 			continue;
 		}
 
@@ -1037,7 +1019,6 @@ int draw_activity_graphs(int g_nr, int g_type[], char *title[], char *g_title[],
 				printf("%s\n", out_p);
 				printf("</g>\n");
 			}
-			free(out_p);
 		}
 		printf("</g>\n");
 		pos += group[i];
@@ -1321,7 +1302,7 @@ __print_funct_t svg_print_cpu_stats(struct activity *a, int curr, int action, st
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, CPU_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -1381,7 +1362,7 @@ __print_funct_t svg_print_pcsw_stats(struct activity *a, int curr, int action, s
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 2);
 	}
 }
 
@@ -1440,7 +1421,7 @@ __print_funct_t svg_print_swap_stats(struct activity *a, int curr, int action, s
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 2);
 	}
 }
 
@@ -1535,7 +1516,7 @@ __print_funct_t svg_print_paging_stats(struct activity *a, int curr, int action,
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 10);
 	}
 }
 
@@ -1640,7 +1621,7 @@ __print_funct_t svg_print_io_stats(struct activity *a, int curr, int action, str
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 7);
 	}
 }
 
@@ -1797,7 +1778,7 @@ void svg_print_ram_memory_stats(struct activity *a, struct stats_memory *smc, in
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 17);
 	}
 }
 
@@ -1893,7 +1874,7 @@ __print_funct_t svg_print_swap_memory_stats(struct activity *a, struct stats_mem
 				     svg_p, record_hdr, FALSE, a, xid);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 5);
 	}
 }
 
@@ -1993,7 +1974,7 @@ __print_funct_t svg_print_ktables_stats(struct activity *a, int curr, int action
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 4);
 	}
 }
 
@@ -2074,7 +2055,7 @@ __print_funct_t svg_print_queue_stats(struct activity *a, int curr, int action, 
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 6);
 	}
 }
 
@@ -2296,7 +2277,7 @@ __print_funct_t svg_print_disk_stats(struct activity *a, int curr, int action, s
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, DISK_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -2513,7 +2494,7 @@ __print_funct_t svg_print_net_dev_stats(struct activity *a, int curr, int action
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, NET_DEV_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -2720,7 +2701,7 @@ __print_funct_t svg_print_net_edev_stats(struct activity *a, int curr, int actio
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, NET_EDEV_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -2799,7 +2780,7 @@ __print_funct_t svg_print_net_nfs_stats(struct activity *a, int curr, int action
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 6);
 	}
 }
 
@@ -2902,7 +2883,7 @@ __print_funct_t svg_print_net_nfsd_stats(struct activity *a, int curr, int actio
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 11);
 	}
 }
 
@@ -2977,7 +2958,7 @@ __print_funct_t svg_print_net_sock_stats(struct activity *a, int curr, int actio
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 6);
 	}
 }
 
@@ -3063,7 +3044,7 @@ __print_funct_t svg_print_net_ip_stats(struct activity *a, int curr, int action,
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 8);
 	}
 }
 
@@ -3150,7 +3131,7 @@ __print_funct_t svg_print_net_eip_stats(struct activity *a, int curr, int action
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 8);
 	}
 }
 
@@ -3263,7 +3244,7 @@ __print_funct_t svg_print_net_icmp_stats(struct activity *a, int curr, int actio
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 14);
 	}
 }
 
@@ -3371,7 +3352,7 @@ __print_funct_t svg_print_net_eicmp_stats(struct activity *a, int curr, int acti
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 12);
 	}
 }
 
@@ -3440,7 +3421,7 @@ __print_funct_t svg_print_net_tcp_stats(struct activity *a, int curr, int action
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 4);
 	}
 }
 
@@ -3513,7 +3494,7 @@ __print_funct_t svg_print_net_etcp_stats(struct activity *a, int curr, int actio
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 5);
 	}
 }
 
@@ -3582,7 +3563,7 @@ __print_funct_t svg_print_net_udp_stats(struct activity *a, int curr, int action
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 4);
 	}
 }
 
@@ -3648,7 +3629,7 @@ __print_funct_t svg_print_net_sock6_stats(struct activity *a, int curr, int acti
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 4);
 	}
 }
 
@@ -3745,7 +3726,7 @@ __print_funct_t svg_print_net_ip6_stats(struct activity *a, int curr, int action
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 10);
 	}
 }
 
@@ -3847,7 +3828,7 @@ __print_funct_t svg_print_net_eip6_stats(struct activity *a, int curr, int actio
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 11);
 	}
 }
 
@@ -3974,7 +3955,7 @@ __print_funct_t svg_print_net_icmp6_stats(struct activity *a, int curr, int acti
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 17);
 	}
 }
 
@@ -4078,7 +4059,7 @@ __print_funct_t svg_print_net_eicmp6_stats(struct activity *a, int curr, int act
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 11);
 	}
 }
 
@@ -4147,7 +4128,7 @@ __print_funct_t svg_print_net_udp6_stats(struct activity *a, int curr, int actio
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 4);
 	}
 }
 
@@ -4247,7 +4228,7 @@ __print_funct_t svg_print_pwr_cpufreq_stats(struct activity *a, int curr, int ac
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, a->item_list_sz);
 	}
 }
 
@@ -4320,7 +4301,7 @@ __print_funct_t svg_print_pwr_fan_stats(struct activity *a, int curr, int action
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, a->item_list_sz);
 	}
 }
 
@@ -4408,7 +4389,7 @@ __print_funct_t svg_print_pwr_temp_stats(struct activity *a, int curr, int actio
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, TEMP_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -4496,7 +4477,7 @@ __print_funct_t svg_print_pwr_in_stats(struct activity *a, int curr, int action,
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, IN_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -4571,7 +4552,7 @@ __print_funct_t svg_print_pwr_bat_stats(struct activity *a, int curr, int action
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, a->item_list_sz);
 	}
 }
 
@@ -4654,7 +4635,7 @@ __print_funct_t svg_print_huge_stats(struct activity *a, int curr, int action, s
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 5);
 	}
 }
 
@@ -4854,7 +4835,7 @@ __print_funct_t svg_print_filesystem_stats(struct activity *a, int curr, int act
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, FS_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -5044,7 +5025,7 @@ __print_funct_t svg_print_fchost_stats(struct activity *a, int curr, int action,
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, FC_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -5201,7 +5182,7 @@ __print_funct_t svg_print_softnet_stats(struct activity *a, int curr, int action
 		}
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, SOFT_ARRAY_SZ * a->item_list_sz);
 	}
 }
 
@@ -5279,7 +5260,7 @@ __print_funct_t svg_print_psicpu_stats(struct activity *a, int curr, int action,
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 4);
 	}
 }
 
@@ -5387,7 +5368,7 @@ __print_funct_t svg_print_psiio_stats(struct activity *a, int curr, int action, 
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 8);
 	}
 }
 
@@ -5495,6 +5476,6 @@ __print_funct_t svg_print_psimem_stats(struct activity *a, int curr, int action,
 				     FALSE, a, 0);
 
 		/* Free remaining structures */
-		free_graphs(out, outsize);
+		free_graphs(out, outsize, 8);
 	}
 }
