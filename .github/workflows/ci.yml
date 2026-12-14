@@ -33,7 +33,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install base dependencies
         run: |
@@ -77,7 +77,7 @@ jobs:
 
       - name: Upload test outputs on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: test-outputs-${{ matrix.pcp_repo }}
           path: |
