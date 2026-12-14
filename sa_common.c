@@ -2500,7 +2500,7 @@ int add_list_item(struct sa_item **list, char *item_name, int max_len, int *pos)
 		perror("malloc");
 		exit(4);
 	}
-	strcpy(e->item_name, item_name);
+	memcpy(e->item_name, item_name, len + 1);
 
 	return 1;
 }
