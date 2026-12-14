@@ -394,6 +394,8 @@ NOTES:
 01470	LC_ALL=C ./sadf -x -j tests/data.tmp 2>&1 | grep "Usage:" >/dev/null
 01480	LC_ALL=C ./sar -A -f tests/data-small_ust.tmp 2>&1 | grep "Invalid data" >/dev/null
 01485	LC_ALL=C ./sar --dec=A 2>&1 | grep "Usage:" >/dev/null
+01486	LC_ALL=C ./sar -P 4294967296 2>&1 | grep "Usage:" >/dev/null
+01487	LC_ALL=C ./sar -P 0-4294967297 2>&1 | grep "Usage:" >/dev/null
 
 =====	Specific tests for sensors statistics (basic sensor output already tested using data-11.6.5 conversion)
 01500	LC_ALL=C TZ=GMT ./sadf -d tests/data-11.6.5.tmp -- -m FAN,IN,TEMP > tests/out.data-11.6.5-sadf-d.tmp
