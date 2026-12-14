@@ -1,0 +1,1 @@
+grep "/home/" ${T_SRCDIR}/tests/expected* && exit 1 || exit 0

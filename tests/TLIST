@@ -244,7 +244,7 @@ NOTES:
 00620	./sadf -c tests/data-11.6.5 > tests/data-11.6.5.tmp
 00625	LC_ALL=C TZ=GMT ./sar -C -A -f tests/data-11.6.5.tmp > tests/out.data-11.6.5.tmp
 00650	LC_ALL=C TZ=GMT ./sar -AC -f tests/data-12.0.0 > tests/out.data-12.0.0.tmp
-00655	LC_ALL=C TZ=GMT ./sadf -H tests/data-12.0.0 > tests/out.data-12.0.0-H.tmp
+00655	LC_ALL=C TZ=GMT ./sadf -H tests/data-12.0.0 | sed 's|^System activity data file: .*/tests/|System activity data file: tests/|' > tests/out.data-12.0.0-H.tmp
 00660	LC_ALL=C TZ=GMT ./sadf -H tests/data-9.1.6-hz.tmp > tests/out.sadf-H-hz.tmp
 00664	LC_ALL=C TZ=GMT ./sadf -r -O debug tests/data-9.1.6-hz.tmp > tests/out.sadf-r-hz.tmp
 00670	LC_ALL=C TZ=GMT ./sadc 1 1 tests/data-11.6.5-ow.tmp 2>&1 | grep "Invalid system activity" >/dev/null
@@ -269,7 +269,7 @@ NOTES:
 	[Ill-formed datafile with types_nr[0] = 0x20000001]
 00736	LC_ALL=C TZ=GMT ./sar -f ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -A > tests/out.sar-str-unterminated.tmp
 00737	LC_ALL=C TZ=GMT ./sadf -d ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -- -A -F MOUNT > tests/out.sadf-d-str-unterminated.tmp
-00740	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -- -A > tests/out.sadf-H-str-unterminated.tmp
+00740	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -- -A | sed 's|^System activity data file: .*/tests/|System activity data file: tests/|' > tests/out.sadf-H-str-unterminated.tmp
 
 =====	Reading datafile with non printable chrs in comment (created using hexedit)
 00745	LC_ALL=C TZ=GMT ./sar -C -f ${T_SRCDIR}/tests/data-non-printable > tests/out.sar-non-printable.tmp
@@ -288,11 +288,11 @@ NOTES:
 =====	Reading datafiles with unknown activity type or format
 00780	LC_ALL=C TZ=GMT ./sar -P ALL -f ${T_SRCDIR}/tests/data-ukwn > tests/out.sar-data-ukwn.tmp
 00784	LC_ALL=C TZ=GMT ./sar -w -f ${T_SRCDIR}/tests/data-ukwn > tests/out2.sar-data-ukwn.tmp
-00787	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn > tests/out.sadf-data-ukwn.tmp
+00787	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn | sed 's|^System activity data file: .*/tests/|System activity data file: tests/|' > tests/out.sadf-data-ukwn.tmp
 00790	LC_ALL=C TZ=GMT ./sar -A -f ${T_SRCDIR}/tests/data-ukwn0 > tests/out.sar-data-ukwn0.tmp
-00791	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn0 > tests/out.sadf-data-ukwn0.tmp
+00791	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn0 | sed 's|^System activity data file: .*/tests/|System activity data file: tests/|' > tests/out.sadf-data-ukwn0.tmp
 00793	LC_ALL=C TZ=GMT ./sar -uq -f ${T_SRCDIR}/tests/data-ukwn1 > tests/out.sar-data-ukwn1.tmp
-00794	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn1 > tests/out.sadf-data-ukwn1.tmp
+00794	LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-ukwn1 | sed 's|^System activity data file: .*/tests/|System activity data file: tests/|' > tests/out.sadf-data-ukwn1.tmp
 
 =====	Testing sar's options
 00800	LC_ALL=C TZ=GMT ./sar --iface=lo,enp6s0,eth0 -n DEV,EDEV -f tests/data.tmp > tests/out.sar-iface.tmp
@@ -735,6 +735,6 @@ NOTES:
 05605	LC_ALL=C ./pidstat -e sleep 2 2>&1 | grep "Usage:" >/dev/null
 
 =====	Tests to be done at the very end
-08900	cat tests/TLIST | grep ^0 | awk '{print $1}' > tests/out.list1.tmp
-	(cd tests && ls -1 0* > out.list2.tmp)
-09900	grep -i FIXME *.c *.h *.in && exit 1 || exit 0
+08900	cat ${T_SRCDIR}/tests/TLIST | grep ^0 | awk '{print $1}' > tests/out.list1.tmp ; ls -1 ${T_SRCDIR}/tests | grep -E '^[0-9]+$' > tests/out.list2.tmp
+08910	grep "/home/" ${T_SRCDIR}/expected* && exit 1 || exit 0
+09900	grep -i FIXME ${T_SRCDIR}/*.c ${T_SRCDIR}/*.h ${T_SRCDIR}/*.in && exit 1 || exit 0
