@@ -1,1 +1,1 @@
-LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -- -A > tests/out.sadf-H-str-unterminated.tmp && diff -u ${T_SRCDIR}/tests/expected.sadf-H-str-unterminated tests/out.sadf-H-str-unterminated.tmp
+LC_ALL=C TZ=GMT ./sadf -H ${T_SRCDIR}/tests/data-12.8.2-str-unterminated -- -A | sed 's|^System activity data file: .*/tests/|System activity data file: tests/|' > tests/out.sadf-H-str-unterminated.tmp && diff -u ${T_SRCDIR}/tests/expected.sadf-H-str-unterminated tests/out.sadf-H-str-unterminated.tmp
