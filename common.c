@@ -1812,6 +1812,8 @@ void cprintf_tr(int trend, char *format, char *tstring)
  */
 int parse_valstr(const char *s, int max_val, int *val)
 {
+	long v;
+
 	if ((s == NULL) || (*s == '\0')) {
 		*val = -1;
 		return 0;
@@ -1820,9 +1822,15 @@ int parse_valstr(const char *s, int max_val, int *val)
 	if (strspn(s, DIGITS) != strlen(s))
 		return 1;
 
-	*val = atoi(s);
-	if ((*val < 0) || (*val >= max_val))
+	/*
+	 * Not atoi(), which cuts a number too large for an int
+	 * (4294967297 becomes 1). strtol() gives LONG_MAX instead.
+	 */
+	v = strtol(s, NULL, 10);
+	if ((v < 0) || (v >= max_val))
 		return 1;
+
+	*val = (int) v;
 
 	return 0;
 }
