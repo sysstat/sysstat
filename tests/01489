@@ -1,0 +1,1 @@
+LC_ALL=C ./sadf -P 4294967296 2>&1 | grep "Usage:" >/dev/null

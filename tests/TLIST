@@ -396,6 +396,9 @@ NOTES:
 01485	LC_ALL=C ./sar --dec=A 2>&1 | grep "Usage:" >/dev/null
 01486	LC_ALL=C ./sar -P 4294967296 2>&1 | grep "Usage:" >/dev/null
 01487	LC_ALL=C ./sar -P 0-4294967297 2>&1 | grep "Usage:" >/dev/null
+01488	LC_ALL=C ./sar -I --int=4294967296 0 2>&1 | grep "Usage:" >/dev/null
+01489	LC_ALL=C ./sadf -P 4294967296 2>&1 | grep "Usage:" >/dev/null
+01490	LC_ALL=C ./sadf --int=4294967296 -- -I 2>&1 | grep "Usage:" >/dev/null
 
 =====	Specific tests for sensors statistics (basic sensor output already tested using data-11.6.5 conversion)
 01500	LC_ALL=C TZ=GMT ./sadf -d tests/data-11.6.5.tmp -- -m FAN,IN,TEMP > tests/out.data-11.6.5-sadf-d.tmp
@@ -617,6 +620,8 @@ NOTES:
 03130	LC_ALL=C ./mpstat -N -1 2>&1 | grep "Usage:" >/dev/null
 03135	LC_ALL=C ./mpstat -P 16 2>&1 | grep "Usage:" >/dev/null
 03140	LC_ALL=C ./mpstat --dec=A 2>&1 | grep "Usage:" >/dev/null
+03145	LC_ALL=C ./mpstat -P 4294967297 2>&1 | grep "Usage:" >/dev/null
+03146	LC_ALL=C ./mpstat -N 4294967296 2>&1 | grep "Usage:" >/dev/null
 
 =====	tapestat: Basic tests
 04000	LC_ALL=C TZ=GMT ./tapestat > tests/out.tapestat.tmp
@@ -735,6 +740,8 @@ NOTES:
 =====	Test pidstat error cases
 05600	LC_ALL=C ./pidstat --dec=A 2>&1 | grep "Usage:" >/dev/null
 05605	LC_ALL=C ./pidstat -e sleep 2 2>&1 | grep "Usage:" >/dev/null
+05610	LC_ALL=C ./pidstat -p 0 2>&1 | grep "Usage:" >/dev/null
+05611	LC_ALL=C ./pidstat -p 4294967297 2>&1 | grep "Usage:" >/dev/null
 
 =====	Tests to be done at the very end
 08900	cat ${T_SRCDIR}/tests/TLIST | grep ^0 | awk '{print $1}' > tests/out.list1.tmp ; ls -1 ${T_SRCDIR}/tests | grep -E '^[0-9]+$' > tests/out.list2.tmp

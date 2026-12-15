@@ -1,0 +1,1 @@
+LC_ALL=C ./mpstat -P 4294967297 2>&1 | grep "Usage:" >/dev/null
