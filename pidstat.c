@@ -3865,6 +3865,8 @@ int main(int argc, char **argv)
 		}
 
 		else if (!strcmp(argv[opt], "-p")) {
+			long v;
+
 			pidflag |= P_D_PID;
 			if (!argv[++opt]) {
 				usage(argv[0]);
@@ -3882,10 +3884,11 @@ int main(int argc, char **argv)
 					if (strspn(t, DIGITS) != strlen(t)) {
 						usage(argv[0]);
 					}
-					pid = atoi(t);
-					if (pid < 1) {
+					v = strtol(t, NULL, 10);
+					if ((v < 1) || (v > INT_MAX)) {
 						usage(argv[0]);
 					}
+					pid = (int) v;
 					add_list_pid(&pid_list, pid, 0);
 				}
 			}
