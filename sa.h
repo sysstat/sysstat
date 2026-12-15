@@ -1633,7 +1633,7 @@ int match_sa_filesystem_item
 	(struct sa_item *, struct stats_filesystem *, char *);
 int next_slice
 	(unsigned long long, unsigned long long, int, long);
-void parse_sa_devices
+int parse_sa_devices
 	(char *, struct activity *, int, int *, int, int);
 int parse_sar_opt
 	(char * [], int *, struct activity * [], uint64_t *, int);

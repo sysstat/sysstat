@@ -3040,10 +3040,13 @@ void set_bitmaps(struct activity *act[], uint64_t *flags)
  *
  * OUT:
  * @opt		Index on next argument.
+ *
+ * RETURNS:
+ * 0 on success, 1 otherwise.
  ***************************************************************************
  */
-void parse_sa_devices(char *argv, struct activity *a, int max_len, int *opt, int pos,
-		      int max_val)
+int parse_sa_devices(char *argv, struct activity *a, int max_len, int *opt, int pos,
+		     int max_val)
 {
 	int i, val_low, val;
 	char *t;
@@ -3053,14 +3056,14 @@ void parse_sa_devices(char *argv, struct activity *a, int max_len, int *opt, int
 
 		/* Test ranges of values, if allowed */
 		if ((max_val > 0) && (strlen(t) <= 16) && (strspn(t, XDIGITS) == strlen(t))) {
-			if (parse_range_values(t, max_val, &val_low, &val) == 0) {
-				/* This is a real range of values: Save each if its values */
-				for (i = val_low; i <= val; i++) {
-					snprintf(svalue, sizeof(svalue), "%d", i);
-					a->item_list_sz += add_list_item(&(a->item_list), svalue, max_len, NULL);
-				}
-				continue;
+			if (parse_range_values(t, max_val, &val_low, &val) == 1)
+				return 1;
+			/* This is a real range of values: Save each if its values */
+			for (i = val_low; i <= val; i++) {
+				snprintf(svalue, sizeof(svalue), "%d", i);
+				a->item_list_sz += add_list_item(&(a->item_list), svalue, max_len, NULL);
 			}
+			continue;
 		}
 		a->item_list_sz += add_list_item(&(a->item_list), t, max_len, NULL);
 	}
@@ -3068,6 +3071,8 @@ void parse_sa_devices(char *argv, struct activity *a, int max_len, int *opt, int
 		a->options |= AO_LIST_ON_CMDLINE;
 	}
 	(*opt)++;
+
+	return 0;
 }
 
 /*
