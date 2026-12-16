@@ -2,7 +2,7 @@
 if [ "$HAVE_PCP" = "y" ] && [ "$HAVE_PMI_APPEND" = "y" ]; then
 	# sadc direct PCP write then sar read-back (sadc -O pcp path).
 	# The resulting archive is left behind for the read-only tests
-	# 05620, 05622, 05623, 05624 and 05625; 05628 removes it.
+	# 05710, 05712, 05713, 05714 and 05715; 05718 removes it.
 	rm -f tests/pcpar-sadc tests/pcpar-sadc.*
 	rm -f tests/root
 	ln -s ${T_SRCDIR}/tests/root1 tests/root

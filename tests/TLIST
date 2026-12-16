@@ -749,27 +749,29 @@ NOTES:
 =====	Test pidstat error cases
 05600	LC_ALL=C ./pidstat --dec=A 2>&1 | grep "Usage:" >/dev/null
 05605	LC_ALL=C ./pidstat -e sleep 2 2>&1 | grep "Usage:" >/dev/null
-05610	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -d tests/pcpar -- -u > tests/out.sadf-pcp-d.tmp 2>/dev/null && grep -q "SYSSTAT.TEST\|%user\|%idle" tests/out.sadf-pcp-d.tmp
-05611	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -p tests/pcpar -- -u > tests/out.sadf-pcp-p.tmp 2>/dev/null && grep -q "%user\|%idle\|%sys\|SYSSTAT.TEST" tests/out.sadf-pcp-p.tmp
-05612	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -g tests/pcpar -- -u > tests/out.sadf-pcp-g.tmp 2>/dev/null && grep -q "<svg\|<?xml" tests/out.sadf-pcp-g.tmp
-05613	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -H tests/pcpar > tests/out.sadf-pcp-H.tmp 2>/dev/null && grep -q "SYSSTAT.TEST\|PCP archive\|x86_64" tests/out.sadf-pcp-H.tmp
-05614	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -j tests/pcpar -- -r > tests/out.sadf-pcp-j-r.tmp 2>/dev/null && grep -q '"memory"\|"kbmemfree"\|"memfree"' tests/out.sadf-pcp-j-r.tmp
-05615	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -x tests/pcpar -- -d > tests/out.sadf-pcp-x-d.tmp 2>/dev/null && grep -q "<disk\|disk-device\|<io-reads" tests/out.sadf-pcp-x-d.tmp
-05616	. tests/variables; [ "$HAVE_PCP" = "y" ] && [ "$HAVE_PMI_APPEND" = "y" ] && rm -f tests/pcpar-sadc tests/pcpar-sadc.* && rm -f tests/root && ln -s ${T_SRCDIR}/tests/root1 tests/root && TZ=GMT ./sadc --unix_time=1555593619 -S XALL,-A_PWR_FAN,-A_PWR_IN,-A_PWR_TEMP,-A_PWR_FREQ -O pcp tests/pcpar-sadc 1 1 >/dev/null 2>&1 && rm -f tests/root && ln -s ${T_SRCDIR}/tests/root2 tests/root && TZ=GMT ./sadc --unix_time=1555593629 -S XALL -O pcp tests/pcpar-sadc 1 1 >/dev/null 2>&1 && LC_ALL=C TZ=GMT ./sar -u -f tests/pcpar-sadc > tests/out.sar-pcp-sadc.tmp 2>/dev/null && grep -q "SYSSTAT.TEST\|%user\|%idle" tests/out.sar-pcp-sadc.tmp && pminfo -a tests/pcpar-sadc pmimport.version pmimport.args > /dev/null 2>&1
-05617	cat ${T_SRCDIR}/tests/05617 | /bin/sh
-05618	cat ${T_SRCDIR}/tests/05618 | /bin/sh
-05619	cat ${T_SRCDIR}/tests/05619 | /bin/sh
-05620	cat ${T_SRCDIR}/tests/05620 | /bin/sh
-05621	cat ${T_SRCDIR}/tests/05621 | /bin/sh
-05622	cat ${T_SRCDIR}/tests/05622 | /bin/sh
-05623	cat ${T_SRCDIR}/tests/05623 | /bin/sh
-05624	cat ${T_SRCDIR}/tests/05624 | /bin/sh
-05625	cat ${T_SRCDIR}/tests/05625 | /bin/sh
-05626	cat ${T_SRCDIR}/tests/05626 | /bin/sh
-05627	cat ${T_SRCDIR}/tests/05627 | /bin/sh
-05628	cat ${T_SRCDIR}/tests/05628 | /bin/sh
 05610	LC_ALL=C ./pidstat -p 0 2>&1 | grep "Usage:" >/dev/null
 05611	LC_ALL=C ./pidstat -p 4294967297 2>&1 | grep "Usage:" >/dev/null
+
+=====	PCP archive read/write tests
+05700	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -d tests/pcpar -- -u > tests/out.sadf-pcp-d.tmp 2>/dev/null && grep -q "SYSSTAT.TEST\|%user\|%idle" tests/out.sadf-pcp-d.tmp
+05701	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -p tests/pcpar -- -u > tests/out.sadf-pcp-p.tmp 2>/dev/null && grep -q "%user\|%idle\|%sys\|SYSSTAT.TEST" tests/out.sadf-pcp-p.tmp
+05702	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -g tests/pcpar -- -u > tests/out.sadf-pcp-g.tmp 2>/dev/null && grep -q "<svg\|<?xml" tests/out.sadf-pcp-g.tmp
+05703	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -H tests/pcpar > tests/out.sadf-pcp-H.tmp 2>/dev/null && grep -q "SYSSTAT.TEST\|PCP archive\|x86_64" tests/out.sadf-pcp-H.tmp
+05704	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -j tests/pcpar -- -r > tests/out.sadf-pcp-j-r.tmp 2>/dev/null && grep -q '"memory"\|"kbmemfree"\|"memfree"' tests/out.sadf-pcp-j-r.tmp
+05705	. tests/variables; [ "$HAVE_PCP" = "y" ] && LC_ALL=C TZ=GMT ./sadf -x tests/pcpar -- -d > tests/out.sadf-pcp-x-d.tmp 2>/dev/null && grep -q "<disk\|disk-device\|<io-reads" tests/out.sadf-pcp-x-d.tmp
+05706	. tests/variables; [ "$HAVE_PCP" = "y" ] && [ "$HAVE_PMI_APPEND" = "y" ] && rm -f tests/pcpar-sadc tests/pcpar-sadc.* && rm -f tests/root && ln -s ${T_SRCDIR}/tests/root1 tests/root && TZ=GMT ./sadc --unix_time=1555593619 -S XALL,-A_PWR_FAN,-A_PWR_IN,-A_PWR_TEMP,-A_PWR_FREQ -O pcp tests/pcpar-sadc 1 1 >/dev/null 2>&1 && rm -f tests/root && ln -s ${T_SRCDIR}/tests/root2 tests/root && TZ=GMT ./sadc --unix_time=1555593629 -S XALL -O pcp tests/pcpar-sadc 1 1 >/dev/null 2>&1 && LC_ALL=C TZ=GMT ./sar -u -f tests/pcpar-sadc > tests/out.sar-pcp-sadc.tmp 2>/dev/null && grep -q "SYSSTAT.TEST\|%user\|%idle" tests/out.sar-pcp-sadc.tmp && pminfo -a tests/pcpar-sadc pmimport.version pmimport.args > /dev/null 2>&1
+05707	cat ${T_SRCDIR}/tests/05707 | /bin/sh
+05708	cat ${T_SRCDIR}/tests/05708 | /bin/sh
+05709	cat ${T_SRCDIR}/tests/05709 | /bin/sh
+05710	cat ${T_SRCDIR}/tests/05710 | /bin/sh
+05711	cat ${T_SRCDIR}/tests/05711 | /bin/sh
+05712	cat ${T_SRCDIR}/tests/05712 | /bin/sh
+05713	cat ${T_SRCDIR}/tests/05713 | /bin/sh
+05714	cat ${T_SRCDIR}/tests/05714 | /bin/sh
+05715	cat ${T_SRCDIR}/tests/05715 | /bin/sh
+05716	cat ${T_SRCDIR}/tests/05716 | /bin/sh
+05717	cat ${T_SRCDIR}/tests/05717 | /bin/sh
+05718	cat ${T_SRCDIR}/tests/05718 | /bin/sh
 
 =====	Tests to be done at the very end
 08900	cat ${T_SRCDIR}/tests/TLIST | grep ^0 | awk '{print $1}' > tests/out.list1.tmp ; ls -1 ${T_SRCDIR}/tests | grep -E '^[0-9]+$' > tests/out.list2.tmp
