@@ -41,6 +41,16 @@ uses the standard system activity daily data file (see below).
 By default all the data available from the kernel are saved in the
 data file.
 .PP
+At the end of a report for a nonzero
+.IR interval ,
+.B sar
+prints one or more
+.B Average:
+lines for the samples displayed. There is no option to suppress these
+lines. To export the samples from a saved data file without this
+summary, see
+.BR sadf (1).
+.PP
 .RB "The " "sar"
 command extracts and writes to standard output records previously
 saved in a file. This file can be either the one specified by the
