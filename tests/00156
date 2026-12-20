@@ -1,0 +1,1 @@
+LC_ALL=C TZ=GMT ./sar -x -I --int=sum,LOC -P 0,6,7 -e 13:20:39 -f tests/data-CPUoffon.tmp > tests/out2.sar-CPUoffon.tmp && diff -u ${T_SRCDIR}/tests/expected2.sar-CPUoffon tests/out2.sar-CPUoffon.tmp

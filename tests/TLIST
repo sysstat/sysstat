@@ -90,7 +90,8 @@ NOTES:
 
 =====	sar: Reading data-CPUoffon.tmp (for persistent activities)
 00150	LC_ALL=C TZ=GMT ./sar -u ALL -I -n SOFT -P all,8 -f tests/data-CPUoffon.tmp > tests/out.sar-CPUoffon.tmp
-00155	LC_ALL=C TZ=GMT ./sar -x -u ALL -I -n SOFT -P 0,6 -f tests/data-CPUoffon.tmp -e 13:20:39 > tests/out1.sar-CPUoffon.tmp
+00155	LC_ALL=C TZ=GMT ./sar -p -x -u ALL -I -n SOFT -P 0,6 -f tests/data-CPUoffon.tmp -e 13:20:39 > tests/out1.sar-CPUoffon.tmp
+00156	LC_ALL=C TZ=GMT ./sar -x -I --int=sum,LOC -P 0,6,7 -e 13:20:39 -f tests/data-CPUoffon.tmp > tests/out2.sar-CPUoffon.tmp
 
 =====	sar: Reading data.tmp
 00160	LC_ALL=C TZ=GMT ./sar -C -u -P ALL -f tests/data.tmp > tests/out2.sar-u.tmp

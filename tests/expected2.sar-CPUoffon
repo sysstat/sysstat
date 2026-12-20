@@ -1,0 +1,19 @@
+Linux 1.2.3-TEST (SYSSTAT.TEST) 	04/18/19 	_x86_64_	(9 CPU)
+
+13:20:19         INTR      CPU0      CPU7
+13:20:29          sum   3118.50   1149.52
+13:20:29          LOC   2967.32   1132.78
+
+13:20:29         INTR      CPU0      CPU7
+13:20:39          sum   3441.25   1867.61
+13:20:39          LOC   3240.78   1707.82
+
+Summary:         INTR      CPU0      CPU6      CPU7
+Minimum:          sum   3118.50             1149.52
+Maximum:          sum   3441.25             1867.61
+Average:          sum   3296.67      0.00   1545.94
+
+Summary:         INTR      CPU0      CPU6      CPU7
+Minimum:          LOC   2967.32             1132.78
+Maximum:          LOC   3240.78             1707.82
+Average:          LOC   3118.28      0.00   1450.23
