@@ -1,0 +1,4 @@
+VER=`/bin/ls ${T_SRCDIR}/xml/sysstat-*.dtd | sed 's|.*/xml/sysstat-||' | sed 's|.dtd||'`
+cat ${T_SRCDIR}/sadf.h | grep XML_DTD_VERSION | grep $VER >/dev/null && grep DTD ${T_SRCDIR}/xml/sysstat-*.dtd | grep $VER >/dev/null && grep "XML Schema" ${T_SRCDIR}/xml/sysstat.xsd | grep $VER >/dev/null && exit 0
+echo Inconsistent DTD/XSD version numbers
+exit 1

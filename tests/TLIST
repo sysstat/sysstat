@@ -747,4 +747,5 @@ NOTES:
 =====	Tests to be done at the very end
 08900	cat ${T_SRCDIR}/tests/TLIST | grep ^0 | awk '{print $1}' > tests/out.list1.tmp ; ls -1 ${T_SRCDIR}/tests | grep -E '^[0-9]+$' > tests/out.list2.tmp
 08910	grep "/home/" ${T_SRCDIR}/expected* && exit 1 || exit 0
+08920	VER=`/bin/ls ${T_SRCDIR}/xml/sysstat-*.dtd | sed 's|.*/xml/sysstat-||' | sed 's|.dtd||'`
 09900	grep -i FIXME ${T_SRCDIR}/*.c ${T_SRCDIR}/*.h ${T_SRCDIR}/*.in && exit 1 || exit 0
