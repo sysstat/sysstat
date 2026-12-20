@@ -158,6 +158,10 @@ void print_irq_xstats(int ismax, struct activity *a, int curr, int irq, char *na
 			cprintf_f(NO_UNIT, FALSE, 1, 9, 2,
 				  *(spextr + (cpu * a->nr2 + irq) * a->xnr));
 		}
+		else {
+			/* Keep columns aligned */
+			printf("%10s", "");
+		}
 	}
 
 	if (DISPLAY_PRETTY(flags)) {
