@@ -3,7 +3,7 @@
 xmlns="https://sysstat.github.io"
 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:schemaLocation="https://sysstat.github.io https://sysstat.github.io/sysstat.xsd">
-	<sysdata-version>3.19</sysdata-version>
+	<sysdata-version>0.99</sysdata-version>
 	<host nodename="test.home.fr">
 		<sysname>Linux</sysname>
 		<release>7.3.6-200.fc44.x86_64</release>

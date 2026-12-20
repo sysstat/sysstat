@@ -9,7 +9,11 @@
 #include "sa.h"
 
 /* DTD version for XML output */
+#ifndef TEST
 #define XML_DTD_VERSION	"3.19"
+#else
+#define XML_DTD_VERSION	"0.99"	/* Fake version for test mode */
+#endif
 
 /* Various constants */
 enum {
