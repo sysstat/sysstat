@@ -860,9 +860,9 @@ char *escape_json_char(const char str[])
 					break;
 				}
 			}
-			else if (str[i] < 0x20) {
+			else if ((unsigned char) str[i] < 0x20) {
 				if (j < (MAX_NAME_LEN * 2) - 6) {
-					sprintf(buffer + j, "\\u%04x", str[i]);
+					sprintf(buffer + j, "\\u%04x", (unsigned char) str[i]);
 					j += 6;
 				}
 			}
