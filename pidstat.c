@@ -239,26 +239,28 @@ void check_flags(void)
  * Eg.: 1234 -> 1289 -> 1356 -> 1356 -> 1361 -> 4678 -> 1376 -> NULL
  *
  * IN:
- * @plist	Pointer address on the start of the linked list.
+ * @plist	Pointer address in the linked list where the search starts:
+ *		&pid_list for a PID, or the address of the "next" field of
+ *		its TGID entry for a TID.
  * @pid		PID number.
- * @tgid	If PID is a TID then @tgid is its TGID number. 0 otherwise.
+ * @tgid_p	If PID is a TID then @tgid_p points on the entry of its TGID
+ *		in list. NULL otherwise.
  *
  * RETURNS:
  * Pointer on the st_pid structure in the list where the PID is located
  * (whether it was already in the list or if it has been added).
- * NULL if the PID is 0 or it is a TID and its TGID has not been found in
- * list.
+ * NULL if the PID is 0.
  ***************************************************************************
  */
-struct st_pid *add_list_pid(struct st_pid **plist, pid_t pid, pid_t tgid)
+struct st_pid *add_list_pid(struct st_pid **plist, pid_t pid, struct st_pid *tgid_p)
 {
-	struct st_pid *p, *ps, *tgid_p = NULL;
+	struct st_pid *p, *ps;
 	int i;
 
 	if (!pid)
 		return NULL;
 
-	if (!tgid) {
+	if (!tgid_p) {
 		/*
 		 * Add a true PID to the list.
 		 * Add it in ascending order, not taking into account
@@ -279,8 +281,6 @@ struct st_pid *add_list_pid(struct st_pid **plist, pid_t pid, pid_t tgid)
 		}
 	}
 	else {
-		int tgid_found = FALSE;
-
 		/*
 		 * PID is a TID.
 		 * It will be inserted in ascending order immediately
@@ -289,32 +289,16 @@ struct st_pid *add_list_pid(struct st_pid **plist, pid_t pid, pid_t tgid)
 		while (*plist != NULL) {
 
 			p = *plist;
-			if (p->pid == tgid) {
-				/* TGID found in list */
-				tgid_found = TRUE;
-				tgid_p = p;
+			if (p->tgid != tgid_p)
+				/* End of TID list: insert TID here */
 				break;
-			}
 
-			plist = &(p->next);
-		}
-		if (!tgid_found)
-			/* TGID not found: Stop now */
-			return NULL;
-
-		plist = &(p->next);
-		while (*plist != NULL) {
-
-			p = *plist;
-			if ((p->tgid == tgid_p) && (p->pid == pid))
+			if (p->pid == pid)
 				/* TID found in list */
 				return p;
 
-			if ((p->tgid == tgid_p) && (p->pid > pid))
+			if (p->pid > pid)
 				/* Stop now to insert TID in list */
-				break;
-			if (p->tgid != tgid_p)
-				/* End of TID list: insert TID here */
 				break;
 
 			plist = &(p->next);
@@ -945,7 +929,7 @@ void read_task_stats(pid_t pid, struct st_pid *plist, int curr)
 
 		tid = atoi(drp->d_name);
 
-		tlist = add_list_pid(&pid_list, tid, pid);
+		tlist = add_list_pid(&(plist->next), tid, plist);
 		if (!tlist)
 			continue;
 		tlist->exist = TRUE;
@@ -1015,7 +999,7 @@ void read_stats(int curr)
 
 			pid = atoi(drp->d_name);
 
-			plist = add_list_pid(&pid_list, pid, 0);
+			plist = add_list_pid(&pid_list, pid, NULL);
 			if (!plist)
 				continue;
 			plist->exist = TRUE;
@@ -3860,7 +3844,7 @@ int main(int argc, char **argv)
 				usage(argv[0]);
 			}
 			pidflag |= P_D_PID + P_F_EXEC_PGM;
-			add_list_pid(&pid_list, exec_pgm(argc - opt, argv + opt), 0);
+			add_list_pid(&pid_list, exec_pgm(argc - opt, argv + opt), NULL);
 			break;
 		}
 
@@ -3878,7 +3862,7 @@ int main(int argc, char **argv)
 					pid_nr++;
 				}
 				else if (!strcmp(t, K_SELF)) {
-					add_list_pid(&pid_list, getpid(), 0);
+					add_list_pid(&pid_list, getpid(), NULL);
 				}
 				else {
 					if (strspn(t, DIGITS) != strlen(t)) {
@@ -3889,7 +3873,7 @@ int main(int argc, char **argv)
 						usage(argv[0]);
 					}
 					pid = (int) v;
-					add_list_pid(&pid_list, pid, 0);
+					add_list_pid(&pid_list, pid, NULL);
 				}
 			}
 			opt++;
