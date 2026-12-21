@@ -1381,7 +1381,7 @@ void write_plain_irqcpu_stats(struct stats_irqcpu *st_ic[], int ic_nr, int dis,
 			      char *prev_string, char *curr_string,
 			      const unsigned char offline_cpu_bitmap[])
 {
-	int j = ic_nr, offset, cpu, colwidth[NR_IRQS];
+	int j = ic_nr, offset, cpu, colwidth[ic_nr];
 	struct stats_irqcpu *p, *q, *p0, *q0;
 
 	/*
