@@ -239,9 +239,14 @@ void check_flags(void)
  * Eg.: 1234 -> 1289 -> 1356 -> 1356 -> 1361 -> 4678 -> 1376 -> NULL
  *
  * IN:
- * @plist	Pointer address in the linked list where the search starts:
- *		&pid_list for a PID, or the address of the "next" field of
- *		its TGID entry for a TID.
+ * @plist	Pointer address in the linked list where the search starts.
+ *		For a PID, this is &pid_list or the address of the "next"
+ *		field of a PID entry with a lower PID number. For a TID, this
+ *		is the address of the "next" field of its TGID entry, or of
+ *		one of its TID entries with a lower TID number.
+ *		Callers reading PIDs in ascending order can thus resume the
+ *		search where the previous call stopped instead of walking
+ *		the list again from its start.
  * @pid		PID number.
  * @tgid_p	If PID is a TID then @tgid_p points on the entry of its TGID
  *		in list. NULL otherwise.
@@ -910,11 +915,11 @@ int read_pid_stats(pid_t pid, struct st_pid *plist, unsigned int *thread_nr,
 void read_task_stats(pid_t pid, struct st_pid *plist, int curr)
 {
 	DIR *dir;
-	pid_t tid;
+	pid_t tid, prev_tid = 0;
 	struct dirent *drp;
 	char filename[128];
 	unsigned int thr_nr;
-	struct st_pid *tlist;
+	struct st_pid *tlist, **tpos = &(plist->next);
 
 	/* Open /proc/#/task directory */
 	sprintf(filename, PROC_TASK, pid);
@@ -929,10 +934,16 @@ void read_task_stats(pid_t pid, struct st_pid *plist, int curr)
 
 		tid = atoi(drp->d_name);
 
-		tlist = add_list_pid(&(plist->next), tid, plist);
+		if (tid <= prev_tid) {
+			/* Not in ascending order: Search from the TGID again */
+			tpos = &(plist->next);
+		}
+		tlist = add_list_pid(tpos, tid, plist);
 		if (!tlist)
 			continue;
 		tlist->exist = TRUE;
+		tpos = &(tlist->next);
+		prev_tid = tid;
 
 		if (read_pid_stats(tid, tlist, &thr_nr, pid, curr)) {
 			/* Thread doesn't exist */
@@ -983,6 +994,8 @@ void read_stats(int curr)
 	if (DISPLAY_ALL_PID(pidflag)) {
 		DIR *dir;
 		struct dirent *drp;
+		struct st_pid **pos = &pid_list;
+		pid_t prev_pid = 0;
 
 		/* Open /proc directory */
 		if ((dir = __opendir(PROC)) == NULL) {
@@ -999,10 +1012,16 @@ void read_stats(int curr)
 
 			pid = atoi(drp->d_name);
 
-			plist = add_list_pid(&pid_list, pid, NULL);
+			if (pid <= prev_pid) {
+				/* Not in ascending order: Search from the start again */
+				pos = &pid_list;
+			}
+			plist = add_list_pid(pos, pid, NULL);
 			if (!plist)
 				continue;
 			plist->exist = TRUE;
+			pos = &(plist->next);
+			prev_pid = pid;
 
 			if (read_pid_stats(pid, plist, &thr_nr, 0, curr)) {
 				/* PID has terminated */
