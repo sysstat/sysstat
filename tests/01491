@@ -1,0 +1,1 @@
+LC_ALL=C ./sadf -O height=4294967296 -g 2>&1 | grep "Usage:" >/dev/null

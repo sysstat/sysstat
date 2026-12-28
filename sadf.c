@@ -1758,6 +1758,8 @@ int main(int argc, char **argv)
 #endif
 
 		else if (!strcmp(argv[opt], "-O")) {
+			long val;
+
 			/* Parse output options */
 			if (!argv[++opt] || sar_options) {
 				usage(argv[0]);
@@ -1786,7 +1788,12 @@ int main(int argc, char **argv)
 					if (!strlen(v) || (strspn(v, DIGITS) != strlen(v))) {
 						usage(argv[0]);
 					}
-					canvas_height = atoi(v);
+					errno = 0;
+					val = strtol(v, NULL, 10);
+					if ((errno == ERANGE) || (val > INT_MAX)) {
+						usage(argv[0]);
+					}
+					canvas_height = (unsigned int) val;
 					flags |= S_F_SVG_HEIGHT;
 				}
 				else if (!strcmp(t, K_PACKED)) {
@@ -1810,7 +1817,12 @@ int main(int argc, char **argv)
 					if (!strlen(v) || (strspn(v, DIGITS) != strlen(v))) {
 						usage(argv[0]);
 					}
-					user_hz = atoi(v);
+					errno = 0;
+					val = strtol(v, NULL, 10);
+					if ((errno == ERANGE) || (val > INT_MAX)) {
+						usage(argv[0]);
+					}
+					user_hz = (unsigned int) val;
 				}
 				else {
 					usage(argv[0]);
