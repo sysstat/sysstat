@@ -730,6 +730,7 @@ NOTES:
 05410	LC_ALL=C TZ=GMT ./pidstat -T CHILD -u -U 2 1 > tests/out.pidstat-U.tmp
 05420	LC_ALL=C TZ=GMT ./pidstat -t -rw -u -U foo 2 1 > tests/out.pidstat-Ufoo.tmp
 05430	LC_ALL=C TZ=GMT ./pidstat -t -rw -u -U root 2 1 > tests/out.pidstat-Uroot.tmp
+05435	env -i LC_ALL=C TZ=GMT S_TEST_NO_USER=1 ./pidstat --getenv -t -rw -u -U root 2 1 > tests/out.pidstat-Uunknown.tmp
 05440	LC_ALL=C TZ=GMT ./pidstat -t -svwu -p 21342,1234,7900,9009 2 6 > tests/out.pidstat-plist.tmp
 05450	LC_ALL=C TZ=GMT ./pidstat 2 6 -t -e sleep 3 > tests/out.pidstat-e.tmp
 05460	LC_ALL=C TZ=GMT ./pidstat -o NDJSON -du > tests/out.pidstat-du-NDJSON.tmp
