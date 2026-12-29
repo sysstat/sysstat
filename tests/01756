@@ -1,0 +1,1 @@
+LC_ALL=C TZ=Asia/Kolkata ./sadf -T -J -s 05:29:58 -e 05:30:00 tests/data-cd.tmp > tests/out.sadf-cd.tmp && diff -u ${T_SRCDIR}/tests/expected.sadf-cd tests/out.sadf-cd.tmp
