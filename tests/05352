@@ -1,0 +1,3 @@
+rm -f tests/root
+ln -s ${T_SRCDIR}/tests/root1 tests/root
+LC_ALL=C TZ=GMT ./pidstat -o JSON -l -p 8500 > tests/out.pidstat-l-JSON.tmp && diff -u ${T_SRCDIR}/tests/expected.pidstat-l-JSON tests/out.pidstat-l-JSON.tmp
