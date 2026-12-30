@@ -1,6 +1,16 @@
 #!/bin/sh
 # Script for sysstat simulation test environment
 # (C) 2020-2027 Sébastien GODARD (sysstat <at> orange.fr)
+# Usage:
+# "./do_test conf"       -> configure sysstat tools in test mode
+# "./do_test conflto"    -> configure sysstat tools in test mode with LTO support
+# "./do_test comp"       -> compile sysstat for test purpose
+# "./do_test sim"        -> run simulation tests
+# "./do_test"            -> equivalent to "do_test conf && do_test comp && do_test sim"
+# "./do_test sim cont"   -> run simulation tests. Start where last test failed
+# "./do_test sim ignore" -> run all simulation tests. Don't stop if a test fails
+# "./do_test all"        -> equivalent to "do_test" but also run some extra tests
+# "./do_test out"        -> run tests in out-of-tree environment
 
 # Get directory where current script is located
 srcdir="${0%/*}"
