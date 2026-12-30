@@ -3130,8 +3130,9 @@ void replace_nonprintable_char(int ifd, char *comment)
 
 	/* Replace non printable chars */
 	for (i = 0; i < strlen(comment); i++) {
-		if (!isprint(comment[i]))
+		if ((unsigned char) comment[i] < 0x20) {
 			comment[i] = '.';
+		}
 	}
 }
 
