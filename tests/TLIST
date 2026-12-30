@@ -400,6 +400,8 @@ NOTES:
 01488	LC_ALL=C ./sar -I --int=4294967296 0 2>&1 | grep "Usage:" >/dev/null
 01489	LC_ALL=C ./sadf -P 4294967296 2>&1 | grep "Usage:" >/dev/null
 01490	LC_ALL=C ./sadf --int=4294967296 -- -I 2>&1 | grep "Usage:" >/dev/null
+01491	LC_ALL=C ./sadf -O height=4294967296 -g 2>&1 | grep "Usage:" >/dev/null
+01492	LC_ALL=C ./sadf -O hz=4294967296 -c 2>&1 | grep "Usage:" >/dev/null
 
 =====	Specific tests for sensors statistics (basic sensor output already tested using data-11.6.5 conversion)
 01500	LC_ALL=C TZ=GMT ./sadf -d tests/data-11.6.5.tmp -- -m FAN,IN,TEMP > tests/out.data-11.6.5-sadf-d.tmp

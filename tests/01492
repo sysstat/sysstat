@@ -1,0 +1,1 @@
+LC_ALL=C ./sadf -O hz=4294967296 -c 2>&1 | grep "Usage:" >/dev/null
