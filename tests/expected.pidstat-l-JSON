@@ -1,0 +1,20 @@
+{"sysstat": {
+	"hosts": [
+		{
+			"nodename": "SYSSTAT.TEST",
+			"sysname": "Linux",
+			"release": "1.2.3-TEST",
+			"machine": "x86_64",
+			"number-of-cpus": 9,
+			"date": "06/01/20",
+			"statistics": [
+				{
+					"timestamp": "12:53:20",
+					"task-cpu-load": [
+						{"UID": "0", "PID": "8500", "usr": 0.12, "system": 0.01, "guest": 0.00, "wait": 0.00, "cpu": 0.13, "cpu_nr": 1, "cmd": "sh-csleep 10; echo \"a\\b é\"\u000a"}
+					]
+				}
+			]
+		}
+	]
+}}
