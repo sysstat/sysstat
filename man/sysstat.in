@@ -1,4 +1,4 @@
-.\" sysstat manual page - (C) 2020 Sebastien Godard (sysstat <at> orange.fr)
+.\" sysstat manual page - (C) 2020 Sébastien Godard (sysstat <at> orange.fr)
 .TH SYSSTAT 5 "AUGUST 2023" Linux "Linux User's Manual" -*- nroff -*-
 .SH NAME
 sysstat \- sysstat configuration file.
@@ -166,7 +166,7 @@ Program used to compress data and report files.
 .I @SYSCONFIG_DIR@/sysstat
 
 .SH AUTHOR
-Sebastien Godard (sysstat <at> orange.fr)
+Sébastien Godard (sysstat <at> orange.fr)
 
 .SH SEE ALSO
 .BR "sadc" "(8), " "sa1" "(8), " "sa2" "(8)"

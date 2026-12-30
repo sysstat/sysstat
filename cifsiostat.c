@@ -2,7 +2,7 @@
  * cifsiostat: Report I/O statistics for CIFS filesystems.
  * Copyright (C) 2010 Red Hat, Inc. All Rights Reserved
  * Written by Ivana Varekova <varekova@redhat.com>
- * Maintained / multiple enhancements by Sebastien GODARD (sysstat <at> orange.fr)
+ * Maintained / multiple enhancements by Sébastien GODARD (sysstat <at> orange.fr)
  *
  ***************************************************************************
  * This program is free software; you can redistribute it and/or modify it *

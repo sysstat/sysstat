@@ -1,7 +1,7 @@
 # configure.ac
 #
 # (C) 2007 - Ivana Varekova <varekova@redhat.com>
-# Modified by Sebastien Godard (sysstat <at> orange.fr)
+# Modified by Sébastien Godard (sysstat <at> orange.fr)
 
 # Initialization of $PACKAGE_VERSION and $PACKAGE_NAME variables
 AC_INIT([sysstat],[12.8.2])

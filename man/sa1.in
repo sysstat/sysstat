@@ -1,4 +1,4 @@
-.\" sa1 manual page - (C) 1999-2020 Sebastien Godard (sysstat <at> orange.fr)
+.\" sa1 manual page - (C) 1999-2020 Sébastien Godard (sysstat <at> orange.fr)
 .TH SA1 8 "JULY 2026" Linux "Linux User's Manual" -*- nroff -*-
 .SH NAME
 sa1 \- Collect and store binary data in the system activity daily data file.
@@ -79,7 +79,7 @@ The standard system activity daily data files and their default location.
 for the current day.
 
 .SH AUTHOR
-Sebastien Godard (sysstat <at> orange.fr)
+Sébastien Godard (sysstat <at> orange.fr)
 
 .SH SEE ALSO
 .BR "sar" "(1), " "sadc" "(8), " "sa2" "(8), " "sadf" "(1), " "sysstat" "(5)"

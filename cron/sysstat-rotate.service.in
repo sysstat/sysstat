@@ -1,5 +1,5 @@
 # @SYSTEMD_UNIT_DIR@/sysstat-rotate.service
-# (C) 2023 Sebastien Godard <sysstat_at_orange_dot_fr>
+# (C) 2023 Sébastien Godard <sysstat_at_orange_dot_fr>
 #
 # @PACKAGE_NAME@-@PACKAGE_VERSION@ systemd unit file:
 #        Rotate daily system activity data file

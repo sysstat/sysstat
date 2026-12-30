@@ -1,6 +1,6 @@
 /*
  * sysstat test functions.
- * (C) 2019-2026 by Sebastien GODARD (sysstat <at> orange.fr)
+ * (C) 2019-2027 by Sébastien GODARD (sysstat <at> orange.fr)
  *
  ***************************************************************************
  * This program is free software; you can redistribute it and/or modify it *

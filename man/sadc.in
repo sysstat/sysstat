@@ -1,4 +1,4 @@
-.\" sadc manual page - (C) 1999-2020 Sebastien Godard (sysstat <at> orange.fr)
+.\" sadc manual page - (C) 1999-2020 Sébastien Godard (sysstat <at> orange.fr)
 .TH SADC 8 "AUGUST 2023" Linux "Linux User's Manual" -*- nroff -*-
 .SH NAME
 sadc \- System activity data collector.
@@ -195,7 +195,7 @@ for the current day.
 .IR "/proc " "and " "/sys " "contain various files with system statistics."
 
 .SH AUTHOR
-Sebastien Godard (sysstat <at> orange.fr)
+Sébastien Godard (sysstat <at> orange.fr)
 
 .SH SEE ALSO
 .BR "sar" "(1), " "sa1" "(8), " "sa2" "(8), " "sadf" "(1), " "sysstat" "(5)"

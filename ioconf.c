@@ -2,7 +2,7 @@
  * ioconf: ioconf configuration file handling code
  * Original code (C) 2004 by Red Hat (Charlie Bennett <ccb@redhat.com>)
  *
- * Modified and maintained by Sebastien GODARD (sysstat <at> orange.fr)
+ * Modified and maintained by Sébastien GODARD (sysstat <at> orange.fr)
  *
  ***************************************************************************
  * This program is free software; you can redistribute it and/or modify it *

@@ -1,4 +1,4 @@
-.\" sadf manual page - (C) 1999-2026 Sebastien Godard (sysstat <at> orange.fr)
+.\" sadf manual page - (C) 1999-2026 Sébastien Godard (sysstat <at> orange.fr)
 .TH SADF 1 "SEPTEMBER 2026" Linux "Linux User's Manual" -*- nroff -*-
 .SH NAME
 sadf \- Display data collected by sar in multiple formats.
@@ -388,7 +388,7 @@ for the current day.
 .RE
 
 .SH AUTHOR
-Sebastien Godard (sysstat <at> orange.fr)
+Sébastien Godard (sysstat <at> orange.fr)
 
 .SH SEE ALSO
 .BR "sar" "(1), " "sadc" "(8), " "sa1" "(8), " "sa2" "(8), " "sysstat" "(5)"

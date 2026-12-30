@@ -1,6 +1,6 @@
 /*
  * create_data-extra.c: Create a binary data file with extra structures
- * (C) 2019 by Sebastien GODARD (sysstat <at> orange.fr)
+ * (C) 2019 by Sébastien GODARD (sysstat <at> orange.fr)
  *
  ***************************************************************************
  * This program is free software; you can redistribute it and/or modify it *

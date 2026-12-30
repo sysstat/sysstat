@@ -1,6 +1,6 @@
 /*
  * pr_xstats.h: Include file used to display extended reports data.
- * (C) 2023 by Sebastien Godard (sysstat <at> orange.fr)
+ * (C) 2023 by Sébastien Godard (sysstat <at> orange.fr)
  */
 
 #ifndef _PR_XSTATS_H

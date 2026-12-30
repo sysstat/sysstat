@@ -3,7 +3,7 @@
  * (C) 2015 Hewlett-Packard Development Company, L.P.
  *
  * Initial revision by Shane M. SEYMOUR (shane.seymour <at> hpe.com)
- * Modified for sysstat by Sebastien GODARD (sysstat <at> orange.fr)
+ * Modified for sysstat by Sébastien GODARD (sysstat <at> orange.fr)
  */
 
 #ifndef _TAPESTAT_H

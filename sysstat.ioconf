@@ -3,7 +3,7 @@
 #
 #  Copyright (C) 2004, Red Hat, Inc.
 #
-#  Maintained by Sebastien Godard (sysstat [at] orange.fr)
+#  Maintained by Sébastien Godard (sysstat [at] orange.fr)
 #
 #  This file gives iostat, sar, and sadf a clue about how to find whole
 #  disk devices in /proc/diskstats.

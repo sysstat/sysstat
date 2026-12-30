@@ -1,6 +1,6 @@
 /*
  * iostat: report CPU and I/O statistics
- * (C) 1999-2026 by Sebastien Godard (sysstat <at> orange.fr)
+ * (C) 1999-2027 by Sébastien Godard (sysstat <at> orange.fr)
  */
 
 #ifndef _IOSTAT_H

@@ -1,4 +1,4 @@
-.\" sa2 manual page - (C) 1999-2020 Sebastien Godard (sysstat <at> orange.fr)
+.\" sa2 manual page - (C) 1999-2020 Sébastien Godard (sysstat <at> orange.fr)
 .TH SA2 8 "AUGUST 2023" Linux "Linux User's Manual" -*- nroff -*-
 .SH NAME
 sa2 \- Create a report from the current standard system activity daily data file.
@@ -46,7 +46,7 @@ The standard system activity daily report files and their default location.
 .IR "YYYY " "stands for the current year, " "MM " "for the current month and " "DD " "for the current day."
 
 .SH AUTHOR
-Sebastien Godard (sysstat <at> orange.fr)
+Sébastien Godard (sysstat <at> orange.fr)
 
 .SH SEE ALSO
 .BR "sar" "(1), " "sadc" "(8), " "sa1" "(8), " "sadf" "(1), " "sysstat" "(5)"

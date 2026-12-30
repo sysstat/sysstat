@@ -1,7 +1,7 @@
 /*
  * pr_xstats.c: Functions used by sar to display extended reports
  * (e.g. minimum and maximum values).
- * (C) 2023 by Sebastien GODARD (sysstat <at> orange.fr)
+ * (C) 2023 by Sébastien GODARD (sysstat <at> orange.fr)
  *
  ***************************************************************************
  * This program is free software; you can redistribute it and/or modify it *

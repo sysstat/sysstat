@@ -1,7 +1,7 @@
 /*
  * count.h: Include file used to count items for which
  * statistics will be collected.
- * (C) 1999-2026 by Sebastien Godard (sysstat <at> orange.fr)
+ * (C) 1999-2027 by Sébastien Godard (sysstat <at> orange.fr)
  */
 
 #ifndef _COUNT_H

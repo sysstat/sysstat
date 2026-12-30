@@ -1,6 +1,6 @@
 /*
  * sar, sadc, sadf, mpstat and iostat common routines.
- * (C) 1999-2026 by Sebastien GODARD (sysstat <at> orange.fr)
+ * (C) 1999-2027 by Sébastien GODARD (sysstat <at> orange.fr)
  *
  ***************************************************************************
  * This program is free software; you can redistribute it and/or modify it *
@@ -101,7 +101,7 @@ void print_version(const char *env[], int n)
 
 	/* Print sysstat version number */
 	printf(_("sysstat version %s\n"), VERSION);
-	printf("(C) Sebastien Godard (sysstat <at> orange.fr)\n");
+	printf("(C) Sébastien Godard (sysstat <at> orange.fr)\n");
 
 	exit(0);
 }

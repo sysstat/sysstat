@@ -6,7 +6,7 @@ License: 	GPL-2.0-or-later
 Group:		Applications/System
 Source0: 	https://github.com/sysstat/sysstat/archive/v%{version}.tar.gz
 URL:		https://sysstat.github.io
-Packager:	Sebastien Godard <sysstat _at_ orange.fr>
+Packager:	Sébastien Godard <sysstat _at_ orange.fr>
 BuildRoot:	%{_tmppath}/%{name}-%{version}-root-%(id -u -n)
 
 BuildRequires:	make

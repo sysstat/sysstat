@@ -4,4 +4,4 @@ S_REPEAT_HEADER=15
 S_TIME_DEF_TIME=UTC
 S_TIME_FORMAT=
 sysstat version 99.9.9
-(C) Sebastien Godard (sysstat <at> orange.fr)
+(C) Sébastien Godard (sysstat <at> orange.fr)

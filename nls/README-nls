@@ -38,7 +38,7 @@ Here is a complete example with iostat:
 $ export LANG=en_US
 $ iostat -V
 sysstat version 5.1.4
-(C) Sebastien Godard
+(C) Sébastien Godard
 Usage: iostat [ options... ] [ <interval> [ <count> ] ]
 Options are:
 [ -c | -d ] [ -k ] [ -m ] [ -t ] [ -V ] [ -x ]
@@ -47,7 +47,7 @@ Options are:
 $ export LANG=fr_FR
 $ iostat -V
 sysstat version 5.1.4
-(C) Sebastien Godard
+(C) Sébastien Godard
 Utilisation: iostat [ options... ] [ <intervalle> [ <itérations> ] ]
 Options possibles:
 [ -c | -d ] [ -k ] [ -m ] [ -t ] [ -V ] [ -x ]
@@ -65,5 +65,5 @@ latest blank POT file. When you have made the translation complete, send it
 to your team leader or to the team's mailing list.
 
 --
-Sebastien Godard (sysstat <at> orange.fr)
+Sébastien Godard (sysstat <at> orange.fr)
 

@@ -1,4 +1,4 @@
-.\" sar manual page - (C) 1999-2026 Sebastien Godard (sysstat <at> orange.fr)
+.\" sar manual page - (C) 1999-2026 Sébastien Godard (sysstat <at> orange.fr)
 .TH SAR 1 "SEPTEMBER 2026" Linux "Linux User's Manual" -*- nroff -*-
 .SH NAME
 sar \- Collect, report, or save system activity information.
@@ -1735,7 +1735,7 @@ for the current day.
 .IR "/proc " "and " "/sys " "contain various files with system statistics."
 
 .SH AUTHOR
-Sebastien Godard (sysstat <at> orange.fr)
+Sébastien Godard (sysstat <at> orange.fr)
 
 .SH SEE ALSO
 .BR "sadc" "(8), " "sa1" "(8), " "sa2" "(8), " "sadf" "(1), " "sysstat" "(5), " "pidstat" "(1),"
