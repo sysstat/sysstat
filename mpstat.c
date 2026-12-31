@@ -1688,12 +1688,13 @@ void write_stats_core(int prev, int curr, int dis,
 {
 	unsigned long long itv, deltot_jiffies = 1;
 	int tab = 4, next = FALSE;
-	unsigned char offline_cpu_bitmap[BITMAP_SIZE(NR_CPUS)] = {0};
+	unsigned char offline_cpu_bitmap[BITMAP_SIZE(cpu_nr)];
 	int bh = (DISPLAY_NDJSON_OUTPUT(xflags) ? NO_CR + NO_TABS : 0);
 
 	/* Test stdout */
 	TEST_STDOUT(STDOUT_FILENO);
 
+	memset(offline_cpu_bitmap, 0, sizeof(offline_cpu_bitmap));
 	/*
 	 * Compute CPU "all" as sum of all individual CPU (on SMP machines)
 	 * and look for offline CPU.
