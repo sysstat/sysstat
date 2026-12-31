@@ -268,12 +268,14 @@ struct dirent *read_list(DIR *dir)
 	static struct dirent drd;
 	char line[1024];
 
-
-	if ((fgets(line, sizeof(line), fp) != NULL) && (strlen(line) > 1) &&
-		(strlen(line) < sizeof(drd.d_name))) {
-		strcpy(drd.d_name, line);
-		drd.d_name[strlen(line) - 1] = '\0';
-		return &drd;
+	while (fgets(line, sizeof(line), fp) != NULL) {
+		if (line[0] == '#')
+			continue;
+		if ((strlen(line) > 1) && (strlen(line) < sizeof(drd.d_name))) {
+			strcpy(drd.d_name, line);
+			drd.d_name[strlen(line) - 1] = '\0';
+			return &drd;
+		}
 	}
 
 	return NULL;
