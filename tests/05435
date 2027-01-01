@@ -1,0 +1,3 @@
+rm -f tests/root
+ln -s ${T_SRCDIR}/tests/root1 tests/root
+env -i LC_ALL=C TZ=GMT S_TEST_NO_USER=1 ./pidstat --getenv -t -rw -u -U root 2 1 > tests/out.pidstat-Uunknown.tmp && diff -u ${T_SRCDIR}/tests/expected.pidstat-Uroot tests/out.pidstat-Uunknown.tmp

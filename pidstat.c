@@ -1244,13 +1244,11 @@ int get_pid_to_display(int prev, int curr, unsigned int activity, unsigned int p
 	}
 
 	if (USER_STRING(pidflag)) {
-		struct passwd *pwdent;
+		struct passwd *pwdent = __getpwuid(plist->uid);
 
-		if ((pwdent = __getpwuid(plist->uid)) != NULL) {
-			if (strcmp(pwdent->pw_name, userstr))
-				/* This PID doesn't belong to user */
-				return -1;
-		}
+		if (!pwdent || strcmp(pwdent->pw_name, userstr))
+			/* No user name or no match */
+			return -1;
 	}
 
 	plist->flags |= F_PID_DISPLAYED;
