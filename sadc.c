@@ -587,6 +587,24 @@ void setup_file_hdr(int fd)
 }
 
 /*
+ * **************************************************************************
+ * When a file rotation happens, set @nr_ini field in activity structure to
+ * the last value used by sadc (@_nr0, which is the current number of items
+ * for this activity).
+ ***************************************************************************
+ */
+void update_act_nr_ini()
+{
+	int i;
+
+	for (i = 0; i < NR_ACT; i++) {
+		if (IS_COLLECTED(act[i]->options)) {
+			act[i]->nr_ini = act[i]->_nr0;
+		}
+	}
+}
+
+/*
  ***************************************************************************
  * Write the new number of CPU after the RESTART record in file.
  *
@@ -1134,8 +1152,8 @@ void rw_sa_stat_loop(long count, int stdfd, int ofd, char ofile[],
 			close(ofd);
 			strcpy(ofile, new_ofile);
 
-			/* Recalculate number of system items and reallocate structures */
-			sa_sys_init();
+			/* Update nr_ini field for collected activities */
+			update_act_nr_ini();
 
 			/*
 			 * Open and init new file.
