@@ -45,6 +45,9 @@
 #define VIRTUALHD	"./tests/root/dev/mapper/virtualhd"
 #define _LIST		"_list"
 
+/* Environment variables */
+#define ENV_TEST_NO_USER	"S_TEST_NO_USER"
+
 #else
 
 #define PRE	""

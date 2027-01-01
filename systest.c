@@ -343,7 +343,8 @@ struct passwd *get_usrname(uid_t uid)
 	if (!uid) {
 		strcpy(pwd_ent.pw_name, "root");
 	}
-	else if (__env && getenv("S_TEST_NO_USER")) {
+	else if (__env && getenv(ENV_TEST_NO_USER)) {
+		/* ENV_TEST_NO_USER variable set: Say the user is unknown */
 		return NULL;
 	}
 	else {
