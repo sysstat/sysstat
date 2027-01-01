@@ -11,10 +11,25 @@
 # "./do_test sim ignore" -> run all simulation tests. Don't stop if a test fails
 # "./do_test all"        -> equivalent to "do_test" but also run some extra tests
 # "./do_test out"        -> run tests in out-of-tree environment
+# "./do_test asan conf"  -> configure sysstat tools in test mode with ASan support
+# "./do_test asan comp"  -> compile sysstat for test purpose with ASan support
+# "./do_test asan sim"   -> run simulation tests with ASan support
 
 # Get directory where current script is located
 srcdir="${0%/*}"
 export T_SRCDIR=$(realpath ${srcdir})
+echo T_SRCDIR=${T_SRCDIR}
+echo Current directory is: ${PWD}
+
+if [ "$1" = "asan" ]
+then
+	shift
+	# ASan support
+	export CFLAGS="-g -O1 -fsanitize=address -fno-omit-frame-pointer"
+	export LDFLAGS="-fsanitize=address"
+	export TZ=GMT
+	export ASAN_OPTIONS=detect_leaks=1
+fi
 
 if [ ! -f ./sysstat.ioconf ]
 then
