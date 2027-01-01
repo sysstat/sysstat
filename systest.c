@@ -331,7 +331,7 @@ char *get_realname(char *name, char *c)
  * @uid		UID of the user
  *
  * RETURNS:
- * Pointer on the passwd structure.
+ * Pointer on the passwd structure, or NULL for an unknown user.
  ***************************************************************************
  */
 struct passwd *get_usrname(uid_t uid)
@@ -342,6 +342,9 @@ struct passwd *get_usrname(uid_t uid)
 	pwd_ent.pw_name = pw_name;
 	if (!uid) {
 		strcpy(pwd_ent.pw_name, "root");
+	}
+	else if (__env && getenv("S_TEST_NO_USER")) {
+		return NULL;
 	}
 	else {
 		strcpy(pwd_ent.pw_name, "testusr");
