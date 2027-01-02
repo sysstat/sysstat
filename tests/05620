@@ -1,0 +1,1 @@
+LC_ALL=C ./pidstat foo 2>&1 | grep "Usage:" >/dev/null

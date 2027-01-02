@@ -621,6 +621,8 @@ NOTES:
 03110	LC_ALL=C ./mpstat 0 2 2>&1 | grep "Usage:" >/dev/null
 03115	LC_ALL=C ./mpstat 2 0 2>&1 | grep "Usage:" >/dev/null
 03120	LC_ALL=C ./mpstat 2 2 2 2>&1 | grep "Usage:" >/dev/null
+03121	LC_ALL=C ./mpstat foo 2>&1 | grep "Usage:" >/dev/null
+03122	LC_ALL=C ./mpstat 1 1foo 2>&1 | grep "Usage:" >/dev/null
 03125	LC_ALL=C ./mpstat --dec=3 2>&1 | grep "Usage:" >/dev/null
 03130	LC_ALL=C ./mpstat -N -1 2>&1 | grep "Usage:" >/dev/null
 03135	LC_ALL=C ./mpstat -P 16 2>&1 | grep "Usage:" >/dev/null
@@ -753,6 +755,8 @@ NOTES:
 05605	LC_ALL=C ./pidstat -e sleep 2 2>&1 | grep "Usage:" >/dev/null
 05610	LC_ALL=C ./pidstat -p 0 2>&1 | grep "Usage:" >/dev/null
 05611	LC_ALL=C ./pidstat -p 4294967297 2>&1 | grep "Usage:" >/dev/null
+05620	LC_ALL=C ./pidstat foo 2>&1 | grep "Usage:" >/dev/null
+05621	LC_ALL=C ./pidstat 1 1foo 2>&1 | grep "Usage:" >/dev/null
 
 =====	Tests to be done at the very end
 08900	cat ${T_SRCDIR}/tests/TLIST | grep ^0 | awk '{print $1}' > tests/out.list1.tmp ; ls -1 ${T_SRCDIR}/tests | grep -E '^[0-9]+$' > tests/out.list2.tmp
