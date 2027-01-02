@@ -685,12 +685,8 @@ int generic_write_stats(int curr, enum time_mode use_tm_start, enum time_mode us
 	static int cross_day = FALSE;
 
 	if (reset_cd) {
-		/*
-		 * See note in sar.c.
-		 * NB: Resetting cross_day is needed only if datafile
-		 * may be rewinded (eg. in db or ppc output formats).
-		 */
-		cross_day = 0;
+		/* Start a new time range after a restart or a rewind */
+		cross_day = FALSE;
 	}
 
 	/*
@@ -705,11 +701,24 @@ int generic_write_stats(int curr, enum time_mode use_tm_start, enum time_mode us
 		/* Not close enough to desired interval */
 		return 0;
 
-	/* Check if we are beginning a new day */
-	if (use_tm_start && record_hdr[!curr].ust_time &&
-	    (record_hdr[curr].ust_time > record_hdr[!curr].ust_time) &&
-	    (record_hdr[curr].hour < record_hdr[!curr].hour)) {
-		cross_day = TRUE;
+	/*
+	 * Compare dates in the time zone used by datecmp(). Record 2 is
+	 * the first sample of this report, even across restarts for SVG.
+	 */
+	if (use_tm_start && (use_tm_end == USE_HHMMSS_T) && !cross_day &&
+	    record_hdr[!curr].ust_time &&
+	    (record_hdr[curr].ust_time > record_hdr[!curr].ust_time)) {
+		struct tstamp_ext start_time;
+
+		if (PRINT_TRUE_TIME(flags)) {
+			/* The file only stores the creator's time of day */
+			cross_day = (record_hdr[curr].hour < record_hdr[!curr].hour) ||
+				    (record_hdr[curr].hour < record_hdr[2].hour);
+		}
+		else if (!sa_get_record_timestamp_struct(flags, &record_hdr[2], &start_time)) {
+			/* The clock can move back without a change of date */
+			cross_day = rectime->tm_time.tm_yday != start_time.tm_time.tm_yday;
+		}
 	}
 
 	/* Check time (2) */
@@ -730,6 +739,11 @@ int generic_write_stats(int curr, enum time_mode use_tm_start, enum time_mode us
 
 	/* Set date and time strings for current record */
 	set_record_timestamp_string(flags, cur_date, cur_time, TIMESTAMP_LEN, rectime);
+
+	/* Only open a JSON object for a sample we are going to display */
+	if (*fmt[f_position]->f_statistics) {
+		(*fmt[f_position]->f_statistics)(parm, F_MAIN, act, id_seq);
+	}
 
 	if (*fmt[f_position]->f_timestamp) {
 		pre = (char *) (*fmt[f_position]->f_timestamp)(parm, F_BEGIN, cur_date, cur_time,
@@ -1244,13 +1258,9 @@ void logic1_display_loop(int ifd, char *file, struct file_activity *file_actlst,
 						 rectime, UEOF_CONT);
 
 			if (!eosaf && (rtype != R_COMMENT) && (rtype != R_RESTART)) {
-				if (*fmt[f_position]->f_statistics) {
-					(*fmt[f_position]->f_statistics)(&tab, F_MAIN, act, id_seq);
-				}
-
 				/* next is set to 1 when we were close enough to desired interval */
 				next = generic_write_stats(curr, tm_start.use, tm_end.use, reset,
-							  &cnt, &tab, rectime, FALSE, ALL_ACTIVITIES);
+							  &cnt, &tab, rectime, reset, ALL_ACTIVITIES);
 
 				if (next) {
 					curr ^= 1;
