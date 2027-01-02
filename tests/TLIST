@@ -653,6 +653,8 @@ NOTES:
 04110	LC_ALL=C ./tapestat 0 2 2>&1 | grep "Usage:" >/dev/null
 04115	LC_ALL=C ./tapestat 2 0 2>&1 | grep "Usage:" >/dev/null
 04120	LC_ALL=C ./tapestat 2 2 2 2>&1 | grep "Usage:" >/dev/null
+04125	LC_ALL=C ./tapestat foo 2>&1 | grep "Usage:" >/dev/null
+04130	LC_ALL=C ./tapestat 1 1foo 2>&1 | grep "Usage:" >/dev/null
 
 =====	cifsiostat: Basic tests
 04500	LC_ALL=C TZ=GMT ./cifsiostat > tests/out.cifsiostat.tmp
@@ -681,6 +683,8 @@ NOTES:
 04615	LC_ALL=C ./cifsiostat 2 0 2>&1 | grep "Usage:" >/dev/null
 04620	LC_ALL=C ./cifsiostat 2 2 2 2>&1 | grep "Usage:" >/dev/null
 04625	LC_ALL=C ./cifsiostat --dec=A 2>&1 | grep "Usage:" >/dev/null
+04630	LC_ALL=C ./cifsiostat foo 2>&1 | grep "Usage:" >/dev/null
+04635	LC_ALL=C ./cifsiostat 1 1foo 2>&1 | grep "Usage:" >/dev/null
 
 =====	pidstat: Basic tests
 05000	LC_ALL=C TZ=GMT ./pidstat > tests/out.pidstat.tmp
