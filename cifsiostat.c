@@ -811,6 +811,9 @@ int main(int argc, char **argv)
 		}
 
 		else if (!it) {
+			if (strspn(argv[opt], DIGITS) != strlen(argv[opt])) {
+				usage(argv[0]);
+			}
 			interval = atol(argv[opt++]);
 			if (interval < 0) {
 				usage(argv[0]);
@@ -820,6 +823,9 @@ int main(int argc, char **argv)
 		}
 
 		else if (it > 0) {
+			if (strspn(argv[opt], DIGITS) != strlen(argv[opt])) {
+				usage(argv[0]);
+			}
 			count = atol(argv[opt++]);
 			if ((count < 1) || !interval) {
 				usage(argv[0]);
